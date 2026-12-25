@@ -1,0 +1,14 @@
+{
+  "baby": {
+    "background": "#0F1522", "banner": "#232C40", "text": "#E9E4DA", "outline": "#8A94AB",
+    "control": "#EBD9BC", "onControl": "#2B2010", "quiet": "#35415C", "onQuiet": "#E6E9F2",
+    "talking": "#8CCBEA", "onTalking": "#06293A", "alarm": "#FF6B40", "onAlarm": "#240700",
+    "warning": "#5A2A1C", "onWarning": "#FFE0D4"
+  },
+  "pet": {
+    "background": "#F5F6F1", "banner": "#DFE6DE", "text": "#1B211E", "outline": "#66716C",
+    "control": "#12504A", "onControl": "#FFFFFF", "quiet": "#CFE0DA", "onQuiet": "#12312D",
+    "talking": "#2A66CF", "onTalking": "#FFFFFF", "alarm": "#B3200E", "onAlarm": "#FFFFFF",
+    "warning": "#FFD9A8", "onWarning": "#3D2200"
+  }
+}

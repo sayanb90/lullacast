@@ -71,7 +71,7 @@ class CaregiverSession extends ChangeNotifier {
     };
     peer.onReady = () {
       full = false;
-      if (wantsVideo) peer.send(const VideoRequest(on: true));
+      if (wantsVideo) _askForVideo();
       if (!kIsWeb && defaultTargetPlatform != TargetPlatform.linux) {
         unawaited(Helper.setSpeakerphoneOn(true));
       }
@@ -111,9 +111,24 @@ class CaregiverSession extends ChangeNotifier {
 
   void showVideo(bool on) {
     wantsVideo = on;
-    _peer?.send(VideoRequest(on: on));
+    _askForVideo();
     _notify();
   }
+
+  /// False while nobody can see this phone's screen.
+  set watching(bool value) {
+    if (_watching == value) return;
+    _watching = value;
+    if (wantsVideo) _askForVideo();
+  }
+
+  bool _watching = true;
+
+  void _askForVideo() => _peer?.send(VideoRequest(on: wantsVideo && _watching));
+
+  /// Seconds of sound this phone has actually played, not only received.
+  Future<double> get playedSeconds async =>
+      await _peer?.audioStat('inbound-rtp', 'totalSamplesDuration') ?? 0;
 
   /// How many pictures have been shown on this connection.
   Future<int> get videoFrames async =>

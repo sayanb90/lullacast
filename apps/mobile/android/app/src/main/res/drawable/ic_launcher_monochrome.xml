@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by design/export.js. Change the drawing there. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M32,31L43.500,36V66L32,72ZM35,35.700V67L40.500,64.200V38Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M46,35.500H58V65.500L76,77H46Z"/>
+</vector>
