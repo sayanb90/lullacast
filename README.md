@@ -11,6 +11,7 @@ stay on screen. Do not rely on it to watch over anyone.
 | `apps/mobile` | The Flutter app |
 | `packages/core` | Pairing, signed messages, the same Wi-Fi link, and the rules for when a link counts as lost |
 | `packages/profiles` | What differs between a baby and a pet. A new audience is a new profile |
+| `night-runs` | Logs of whole nights on real phones. `dart run tool/check_night_runs.dart` says whether they prove the Station works |
 
 ## Run it
 
