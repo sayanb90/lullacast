@@ -8,7 +8,7 @@ import 'package:lullacast_profiles/lullacast_profiles.dart';
 
 /// Runs a Station and a Caregiver inside one app on a real Android system,
 /// while tool/android_background_test.sh presses the buttons from outside: it
-/// turns the screen off, then swipes the app away.
+/// turns the screen off, swipes the app away, and silences the microphone.
 ///
 /// Run it with that script, not on its own.
 void main() {
@@ -74,6 +74,19 @@ void main() {
       await stillWorks('with the screen off');
       await outside('swipe-away');
       await stillWorks('with the app swiped away');
+
+      // Proves the checks above can fail: Android cuts the microphone off, as
+      // it would without the service, and the stream turns to pure silence.
+      await outside('mute-microphone');
+      await until(
+        () => caregiver.health == LinkHealth.lost,
+        'alarm for a silenced microphone',
+      );
+      expect(caregiver.status!.micHearing, isFalse);
+      debugPrint('LULLACAST_OK alarm when Android silences the microphone');
+      await outside('unmute-microphone');
+      await until(() => caregiver.health == LinkHealth.live, 'hears again');
+      debugPrint('LULLACAST_OK recovery when it returns');
 
       await caregiver.stop();
       await station.stop();

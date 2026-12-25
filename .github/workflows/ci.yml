@@ -73,8 +73,6 @@ jobs:
           pactl set-default-sink speaker
           nohup pacat --playback -d room --volume=6000 /dev/urandom > /dev/null 2>&1 &
       - uses: reactivecircus/android-emulator-runner@v2
-        env:
-          QEMU_AUDIO_DRV: pa
         with:
           api-level: 34
           arch: x86_64

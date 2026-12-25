@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks on a real Android system that the Station keeps listening, and can still open its camera,
-# with the screen off and with the app swiped away. Needs one running emulator or connected phone.
+# with the screen off and with the app swiped away, and that a silenced microphone raises the alarm. Needs one running emulator or connected phone.
 # The microphone must hear something: an emulator needs -allow-host-audio and a host sound source.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -25,6 +25,8 @@ while IFS= read -r line; do
   case "$line" in
     *'LULLACAST_DO screen-off'*)
       service | grep -q 'isForeground=true' || fail 'the service is not in the foreground'
+      "$adb" shell dumpsys notification --noredact | grep -q 'Listening to your baby' ||
+        fail 'no notification says it is listening'
       "$adb" shell input keyevent KEYCODE_SLEEP
       echo 'screen off' ;;
     *'LULLACAST_DO swipe-away'*)
@@ -32,6 +34,12 @@ while IFS= read -r line; do
       task=$("$adb" shell am stack list | grep "$app" | grep -oE 'taskId=[0-9]+' | head -1 | cut -d= -f2)
       "$adb" shell am stack remove "$task"
       echo 'app swiped away' ;;
+    *'LULLACAST_DO mute-microphone'*)
+      "$adb" shell cmd appops set --uid "$app" RECORD_AUDIO ignore
+      echo 'microphone silenced' ;;
+    *'LULLACAST_DO unmute-microphone'*)
+      "$adb" shell cmd appops set --uid "$app" RECORD_AUDIO foreground
+      echo 'microphone back' ;;
     *'LULLACAST_DO check-stopped'*)
       sleep 3
       if service | grep -q 'isForeground=true'; then fail 'the service outlived the Station'; fi
