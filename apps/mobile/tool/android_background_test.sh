@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Checks on a real Android system that the Station keeps listening, and can still open its camera,
-# with the screen off and with the app swiped away, and that a silenced microphone raises the alarm. Needs one running emulator or connected phone.
+# with the screen off and with the app swiped away, and that a silenced microphone raises the alarm.
+# Needs one running emulator or connected phone.
 # The microphone must hear something: an emulator needs -allow-host-audio and a host sound source.
+# With pipefail, never use grep -q here: it stops reading early, and the command before it then fails.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 app=com.tensortlabs.lullacast
@@ -24,8 +26,8 @@ fail() {
 while IFS= read -r line; do
   case "$line" in
     *'LULLACAST_DO screen-off'*)
-      service | grep -q 'isForeground=true' || fail 'the service is not in the foreground'
-      "$adb" shell dumpsys notification --noredact | grep -q 'Listening to your baby' ||
+      service | grep 'isForeground=true' > /dev/null || fail 'the service is not in the foreground'
+      "$adb" shell dumpsys notification --noredact | grep 'Listening to your baby' > /dev/null ||
         fail 'no notification says it is listening'
       "$adb" shell input keyevent KEYCODE_SLEEP
       echo 'screen off' ;;
@@ -42,7 +44,7 @@ while IFS= read -r line; do
       echo 'microphone back' ;;
     *'LULLACAST_DO check-stopped'*)
       sleep 3
-      if service | grep -q 'isForeground=true'; then fail 'the service outlived the Station'; fi
+      if service | grep 'isForeground=true' > /dev/null; then fail 'the service outlived the Station'; fi
       echo 'service gone' ;;
     *LULLACAST_OK*) echo "ok:${line##*LULLACAST_OK}" ;;
     *LULLACAST_DONE*) echo PASSED; exit 0 ;;
