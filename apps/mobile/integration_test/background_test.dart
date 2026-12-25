@@ -27,9 +27,9 @@ void main() {
   }
 
   /// Asks the script to do something, then gives it time to act.
-  Future<void> outside(String action) async {
+  Future<void> outside(String action, {int seconds = 15}) async {
     debugPrint('LULLACAST_DO $action');
-    await Future<void>.delayed(const Duration(seconds: 15));
+    await Future<void>.delayed(Duration(seconds: seconds));
   }
 
   testWidgets('the Station keeps listening without its screen', (tester) async {
@@ -69,24 +69,40 @@ void main() {
         debugPrint('LULLACAST_OK $when');
       }
 
+      // First prove the checks below can fail: Android cuts the microphone
+      // off, as it would without the service, and only silence is left.
+      // Long enough that only new sound can make it look recent.
+      await Future<void>.delayed(const Duration(seconds: 6));
+      final working = (await station.readMicrophone())!;
+      debugPrint('LULLACAST_OK mic: $working');
+      expect(
+        working.sinceSound,
+        lessThan(const Duration(seconds: 2)),
+        reason: 'this device needs a working microphone in a noisy room',
+      );
+      await outside('mute-microphone', seconds: 1);
+      final muted = Stopwatch()..start();
+      while (caregiver.health != LinkHealth.lost) {
+        if (muted.elapsed.inSeconds > 40) {
+          fail('Timed out: no alarm for a silenced microphone');
+        }
+        await Future<void>.delayed(const Duration(seconds: 4));
+        debugPrint('LULLACAST_OK mic: ${await station.readMicrophone()}');
+      }
+      expect(caregiver.status!.micHearing, isFalse);
+      debugPrint(
+        'LULLACAST_OK alarm ${muted.elapsed.inSeconds}s after Android '
+        'silenced the microphone',
+      );
+      await outside('unmute-microphone', seconds: 1);
+      await until(() => caregiver.health == LinkHealth.live, 'hears again');
+      debugPrint('LULLACAST_OK recovery when it returns');
+
       await stillWorks('on screen');
       await outside('screen-off');
       await stillWorks('with the screen off');
       await outside('swipe-away');
       await stillWorks('with the app swiped away');
-
-      // Proves the checks above can fail: Android cuts the microphone off, as
-      // it would without the service, and the stream turns to pure silence.
-      await outside('mute-microphone');
-      await until(
-        () => caregiver.health == LinkHealth.lost,
-        'alarm for a silenced microphone',
-      );
-      expect(caregiver.status!.micHearing, isFalse);
-      debugPrint('LULLACAST_OK alarm when Android silences the microphone');
-      await outside('unmute-microphone');
-      await until(() => caregiver.health == LinkHealth.live, 'hears again');
-      debugPrint('LULLACAST_OK recovery when it returns');
 
       await caregiver.stop();
       await station.stop();

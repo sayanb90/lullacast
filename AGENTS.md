@@ -6,6 +6,8 @@ Read `README.md` for the layout and commands.
 
 - **A dead Station must never look like a sleeping baby.** Any change to the link, heartbeat or audio path keeps
   `LinkWatchdog` honest: "Listening" is shown only while the microphone is hearing and audio is arriving.
+- **A Caregiver's phone never goes quiet without saying so.** Alarms, notices and the ongoing notification go through
+  `CaregiverGuard`. Anything that ends monitoring on purpose also clears the "Lullacast has stopped" notice.
 - **No media through our server.** Never add a path that sends audio or video to the VPS, and never install a relay on it.
 - **Never ask "is this a baby?" in shared code.** Differences belong in a `SubjectProfile`.
 - **Messages between phones are versioned by tolerance.** Add optional fields or new message types; never change the meaning of an
