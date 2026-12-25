@@ -71,6 +71,8 @@ void main() {
 
       // First prove the checks below can fail: Android cuts the microphone
       // off, as it would without the service, and only silence is left.
+      // Long enough that only new sound can make it look recent.
+      await Future<void>.delayed(const Duration(seconds: 6));
       final working = (await station.readMicrophone())!;
       debugPrint('LULLACAST_OK mic: $working');
       expect(

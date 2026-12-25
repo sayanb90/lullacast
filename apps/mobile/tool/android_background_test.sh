@@ -2,7 +2,8 @@
 # The Station keeps listening, and can still open its camera, with the screen off and with the app
 # swiped away. A silenced microphone raises the alarm, which proves the test can hear.
 #
-# The microphone must hear something: an emulator needs -allow-host-audio and a host sound source.
+# The microphone must hear something. On an emulator, start it with -grpc 8554 and run
+# tool/emulator_microphone.py 8554 beside it.
 source "$(dirname "$0")/android_test_lib.sh"
 
 act() {

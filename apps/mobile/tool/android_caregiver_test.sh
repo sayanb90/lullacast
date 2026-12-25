@@ -2,7 +2,8 @@
 # The Caregiver's phone, locked, keeps playing sound, and rings and says why when the Station's
 # microphone or connection dies. The Station is a second copy of the app on the same device.
 #
-# The microphone must hear something: an emulator needs -allow-host-audio and a host sound source.
+# The microphone must hear something. On an emulator, start it with -grpc 8554 and run
+# tool/emulator_microphone.py 8554 beside it.
 source "$(dirname "$0")/android_test_lib.sh"
 other="$app.otherphone"
 
