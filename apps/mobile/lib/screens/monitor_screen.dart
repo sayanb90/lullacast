@@ -113,6 +113,11 @@ class _MonitorScreenState extends State<MonitorScreen> {
                       }
                     : null,
               ),
+              if (_session.status case StationStatus(
+                batteryRunningOut: true,
+                :final battery,
+              ))
+                BatteryWarning(battery: battery!),
               Expanded(child: _picture()),
               if (!_session.ended) _controls(context),
             ],
@@ -125,6 +130,11 @@ class _MonitorScreenState extends State<MonitorScreen> {
   Widget _picture() {
     if (!_session.wantsVideo) {
       return const Center(child: Text('Sound only'));
+    }
+    if (_session.status?.cameraReady == false) {
+      return const Center(
+        child: Text('The other phone does not allow its camera.'),
+      );
     }
     if (_session.status?.videoOn != true) {
       return const Center(child: Text('Waiting for the camera'));
@@ -249,6 +259,30 @@ class LinkBanner extends StatelessWidget {
                 child: const Text('Silence'),
               ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class BatteryWarning extends StatelessWidget {
+  const BatteryWarning({super.key, required this.battery});
+
+  final int battery;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        width: double.infinity,
+        color: colors.errorContainer,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Text(
+          'The other phone has $battery% battery and is not charging. '
+          'Plug it in.',
+          style: TextStyle(color: colors.onErrorContainer, fontSize: 16),
         ),
       ),
     );

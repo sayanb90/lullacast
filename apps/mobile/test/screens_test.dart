@@ -57,4 +57,14 @@ void main() {
     await banner(tester, LinkHealth.lost, ended: true);
     expect(find.text(babyProfile.lostMessage), findsNothing);
   });
+
+  testWidgets('a dying Station says how long it has and what to do', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: BatteryWarning(battery: 12))),
+    );
+    expect(find.textContaining('12% battery'), findsOneWidget);
+    expect(find.textContaining('Plug it in'), findsOneWidget);
+  });
 }

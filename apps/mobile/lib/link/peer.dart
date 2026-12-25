@@ -147,11 +147,14 @@ class Peer {
   }
 
   /// This connection's running total for [field] in its [type] audio stats.
-  Future<double?> audioStat(String type, String field) async {
+  Future<double?> audioStat(String type, String field) =>
+      stat('audio', type, field);
+
+  Future<double?> stat(String kind, String type, String field) async {
     if (isClosed) return null;
     try {
       for (final report in await pc.getStats()) {
-        if (report.type == type && report.values['kind'] == 'audio') {
+        if (report.type == type && report.values['kind'] == kind) {
           final value = report.values[field];
           if (value is num) return value.toDouble();
         }

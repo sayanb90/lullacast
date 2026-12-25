@@ -39,12 +39,20 @@ sealed class LinkMessage {
       (
         'status',
         {
-          'mic': final bool mic,
-          'video': final bool video,
-          'front': final bool front,
-        },
+              'mic': final bool mic,
+              'video': final bool video,
+              'front': final bool front,
+            } &&
+            final body,
       ) =>
-        StationStatus(micHearing: mic, videoOn: video, frontCamera: front),
+        StationStatus(
+          micHearing: mic,
+          videoOn: video,
+          frontCamera: front,
+          cameraReady: body['camera'] != false,
+          battery: body['battery'] is int ? body['battery'] as int : null,
+          charging: body['charging'] is bool ? body['charging'] as bool : null,
+        ),
       ('bye', _) => const Goodbye(),
       _ => UnknownMessage(type),
     };
@@ -118,12 +126,27 @@ class StationStatus extends LinkMessage {
     required this.micHearing,
     required this.videoOn,
     required this.frontCamera,
+    this.cameraReady = true,
+    this.battery,
+    this.charging,
   });
 
   /// False when the microphone has gone dead, even though the link is up.
   final bool micHearing;
   final bool videoOn;
   final bool frontCamera;
+
+  /// False when the Station was not allowed to use its camera.
+  final bool cameraReady;
+
+  /// Percent, or null if the Station cannot tell.
+  final int? battery;
+  final bool? charging;
+
+  /// The Station will stop by itself unless somebody plugs it in.
+  bool get batteryRunningOut =>
+      charging == false && battery != null && battery! <= 20;
+
   @override
   String get type => 'status';
   @override
@@ -131,6 +154,9 @@ class StationStatus extends LinkMessage {
     'mic': micHearing,
     'video': videoOn,
     'front': frontCamera,
+    'camera': cameraReady,
+    'battery': battery,
+    'charging': charging,
   };
 }
 

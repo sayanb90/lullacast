@@ -6,6 +6,7 @@ import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:lullacast_core/lullacast_core.dart';
 import 'package:lullacast_profiles/lullacast_profiles.dart';
 
+import 'background.dart';
 import 'peer.dart';
 
 class _Caregiver {
@@ -34,11 +35,16 @@ class StationSession extends ChangeNotifier {
   MediaStream? _audio;
   MediaStream? _camera;
   bool _front = false;
+  bool _cameraReady = false;
   Timer? _heartbeat;
   Future<void> _cameraWork = Future.value();
   bool _stopped = false;
 
   Pairing? pairing;
+
+  /// Whether listening continues with the screen off. If not, the screen must
+  /// stay on.
+  bool background = false;
   bool get cameraOn => _camera != null;
   List<String> get caregiverNames => [for (final c in _caregivers) c.name];
 
@@ -55,6 +61,10 @@ class StationSession extends ChangeNotifier {
       },
       'video': false,
     });
+    await _askForCamera();
+    if (_stopped) return;
+    background = await Background.start(profile, camera: _cameraReady);
+    if (_stopped) return Background.stop();
     final secret = Pairing.newSecret();
     final lan = _lan = await LanStation.start(secret: secret);
     pairing = Pairing(
@@ -67,6 +77,26 @@ class StationSession extends ChangeNotifier {
     lan.caregivers.listen(_welcome);
     _heartbeat = Timer.periodic(_heartbeatEvery, (_) => _beat());
     _notify();
+  }
+
+  /// Opens the camera for a moment while somebody is holding this phone.
+  ///
+  /// Otherwise the permission question would first appear at night, on a
+  /// phone nobody is looking at, when a Caregiver taps "Show video".
+  Future<void> _askForCamera() async {
+    try {
+      final camera = await navigator.mediaDevices.getUserMedia({
+        'audio': false,
+        'video': {'facingMode': 'environment'},
+      });
+      for (final track in camera.getTracks()) {
+        await track.stop();
+      }
+      await camera.dispose();
+      _cameraReady = true;
+    } catch (e) {
+      debugPrint('No camera, sound only: $e');
+    }
   }
 
   Future<void> _welcome(CaregiverConnection connection) async {
@@ -137,7 +167,8 @@ class StationSession extends ChangeNotifier {
       });
 
   Future<void> _applyCamera() async {
-    final wanted = !_stopped && _caregivers.any((c) => c.wantsVideo);
+    final wanted =
+        !_stopped && _cameraReady && _caregivers.any((c) => c.wantsVideo);
     if (wanted && _camera == null) {
       _camera = await navigator.mediaDevices.getUserMedia({
         'audio': false,
@@ -176,10 +207,18 @@ class StationSession extends ChangeNotifier {
     _notify();
   }
 
-  Future<void> _beat() =>
-      Future.wait([for (final c in _caregivers.toList()) _sendStatus(c)]);
+  Future<void> _beat() async {
+    if (_caregivers.isEmpty) return;
+    final battery = await Background.battery;
+    await Future.wait([
+      for (final c in _caregivers.toList()) _sendStatus(c, battery),
+    ]);
+  }
 
-  Future<void> _sendStatus(_Caregiver to) async {
+  Future<void> _sendStatus(
+    _Caregiver to,
+    ({int level, bool charging})? battery,
+  ) async {
     final energy = await to.peer.audioStat('media-source', 'totalAudioEnergy');
     if (energy != null) to.mic.energy(energy);
     to.peer.send(
@@ -187,6 +226,9 @@ class StationSession extends ChangeNotifier {
         micHearing: to.mic.hearing,
         videoOn: cameraOn,
         frontCamera: _front,
+        cameraReady: _cameraReady,
+        battery: battery?.level,
+        charging: battery?.charging,
       ),
     );
   }
@@ -218,6 +260,7 @@ class StationSession extends ChangeNotifier {
       await stream.dispose();
     }
     _camera = null;
+    await Background.stop();
   }
 
   @override
