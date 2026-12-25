@@ -1,7 +1,7 @@
 """Download every clip, long recording and model in the manifests, and verify each by SHA-256.
 
-    python fetch.py            # download what is missing, fail on any checksum mismatch
-    python fetch.py --pin      # maintainers only: write checksums for rows that have none
+python fetch.py            # download what is missing, fail on any checksum mismatch
+python fetch.py --pin      # maintainers only: write checksums for rows that have none
 """
 
 import csv

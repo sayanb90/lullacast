@@ -186,7 +186,8 @@ def speed(names: list[str]) -> None:
     """Time each model on one core, on a real recording: seconds of work per second of sound."""
     row = next(r for r in rows("manifest.csv") if r["id"] == "demand-DLIVING")
     audio = load({**row, "dur": "120"})
-    cpu = next((x.split(":")[1].strip() for x in open("/proc/cpuinfo") if x.startswith("model name")), "unknown")
+    lines = Path("/proc/cpuinfo").read_text().splitlines()
+    cpu = next((x.split(":")[1].strip() for x in lines if x.startswith("model name")), "unknown")
     result = {"machine": cpu, "threads": 1, "models": {}}
     for n in names:
         model = make(n)
