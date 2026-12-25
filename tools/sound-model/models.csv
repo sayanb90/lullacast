@@ -1,0 +1,6 @@
+id,file,licence,licence_source,url,sha256
+yamnet,model,Apache-2.0,https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet,https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite,
+ced-tiny,model,Apache-2.0,https://huggingface.co/mispeech/ced-tiny,https://huggingface.co/k2-fsa/sherpa-onnx-ced-tiny-audio-tagging-2024-04-19/resolve/efe3a5cfad74e56598d855d055006903adc00e38/model.int8.onnx,
+ced-tiny,labels,Apache-2.0,https://huggingface.co/mispeech/ced-tiny,https://huggingface.co/k2-fsa/sherpa-onnx-ced-tiny-audio-tagging-2024-04-19/resolve/efe3a5cfad74e56598d855d055006903adc00e38/class_labels_indices.csv,
+ced-mini,model,Apache-2.0,https://huggingface.co/mispeech/ced-mini,https://huggingface.co/k2-fsa/sherpa-onnx-ced-mini-audio-tagging-2024-04-19/resolve/4da6df50dc47b25f91074b5ef7df4c1cc0dd7d4d/model.int8.onnx,
+ced-mini,labels,Apache-2.0,https://huggingface.co/mispeech/ced-mini,https://huggingface.co/k2-fsa/sherpa-onnx-ced-mini-audio-tagging-2024-04-19/resolve/4da6df50dc47b25f91074b5ef7df4c1cc0dd7d4d/class_labels_indices.csv,
