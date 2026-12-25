@@ -24,6 +24,24 @@ jobs:
         working-directory: packages/profiles
       - run: flutter test
         working-directory: apps/mobile
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: services/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: services/api/go.mod
+          cache-dependency-path: services/api/go.sum
+      - run: test -z "$(gofmt -l .)" && go mod tidy -diff && go vet ./...
+      - run: go test -race ./...
+      - name: Build the container and check that it starts within its limits
+        run: |
+          docker compose up --build --detach --wait --wait-timeout 60
+          docker compose down
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 30
