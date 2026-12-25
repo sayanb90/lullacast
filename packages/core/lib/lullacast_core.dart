@@ -1,3 +1,4 @@
+export 'src/alarm_policy.dart';
 export 'src/lan_link.dart';
 export 'src/link_watchdog.dart';
 export 'src/messages.dart';

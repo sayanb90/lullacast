@@ -1,15 +1,17 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:lullacast_core/lullacast_core.dart';
 import 'package:lullacast_profiles/lullacast_profiles.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
+import '../link/background.dart';
+import '../link/caregiver_guard.dart';
 import '../link/caregiver_session.dart';
 import '../main.dart';
+import 'battery_hint.dart';
 
 class MonitorScreen extends StatefulWidget {
   const MonitorScreen({super.key, required this.pairing});
@@ -27,55 +29,51 @@ class _MonitorScreenState extends State<MonitorScreen> {
     name: Platform.isIOS ? 'iPhone' : 'Android phone',
   );
   final _renderer = RTCVideoRenderer();
-  final _alarm = AudioPlayer();
+  late final _guard = CaregiverGuard(_session, _profile);
   bool _rendererReady = false;
-  bool _alarming = false;
-  bool _silenced = false;
+  double? _alarmVolume;
 
   @override
   void initState() {
     super.initState();
     WakelockPlus.enable();
-    _session.addListener(_onSession);
+    _guard.addListener(_onChange);
+    unawaited(_startGuard());
     unawaited(
       _renderer.initialize().then((_) {
         if (!mounted) return;
         _rendererReady = true;
-        _onSession();
+        _onChange();
       }),
     );
+  }
+
+  Future<void> _startGuard() async {
+    await _guard.start();
+    final volume = await Background.alarmVolume;
+    if (!mounted) return;
+    _alarmVolume = volume;
+    _onChange();
   }
 
   @override
   void dispose() {
     WakelockPlus.disable();
-    _session
-      ..removeListener(_onSession)
+    _guard
+      ..removeListener(_onChange)
       ..dispose();
-    _alarm.dispose();
+    _session.dispose();
     _renderer.dispose();
     super.dispose();
   }
 
-  void _onSession() {
+  void _onChange() {
     if (_rendererReady && _renderer.srcObject != _session.remote) {
       _renderer.srcObject = _session.remote;
     }
-    final lost = _session.health == LinkHealth.lost && !_session.ended;
-    if (!lost) _silenced = false;
-    _ring(lost && !_silenced);
+    // The screen may go dark, unless somebody is watching the picture.
+    WakelockPlus.toggle(enable: !_guard.background || _session.wantsVideo);
     setState(() {});
-  }
-
-  void _ring(bool on) {
-    if (on == _alarming) return;
-    _alarming = on;
-    if (on) {
-      unawaited(_alarm.setReleaseMode(ReleaseMode.loop));
-      unawaited(_alarm.play(AssetSource('alarm.wav'), volume: 1));
-    } else {
-      unawaited(_alarm.stop());
-    }
   }
 
   Future<void> _talk(bool on) async {
@@ -105,13 +103,8 @@ class _MonitorScreenState extends State<MonitorScreen> {
                 ended: _session.ended,
                 full: _session.full,
                 profile: _profile,
-                onSilence: _alarming
-                    ? () {
-                        _silenced = true;
-                        _ring(false);
-                        setState(() {});
-                      }
-                    : null,
+                reason: _guard.reason,
+                onSilence: _guard.ringing ? _guard.silence : null,
               ),
               if (_session.status case StationStatus(
                 batteryRunningOut: true,
@@ -129,7 +122,23 @@ class _MonitorScreenState extends State<MonitorScreen> {
 
   Widget _picture() {
     if (!_session.wantsVideo) {
-      return const Center(child: Text('Sound only'));
+      return Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              const Text('Sound only'),
+              const SizedBox(height: 24),
+              AlarmAdvice(
+                background: _guard.background,
+                volume: _alarmVolume,
+                iPhone: Platform.isIOS,
+              ),
+              if (_guard.background) const BatteryHint(),
+            ],
+          ),
+        ),
+      );
     }
     if (_session.status?.cameraReady == false) {
       return const Center(
@@ -214,6 +223,7 @@ class LinkBanner extends StatelessWidget {
     required this.ended,
     required this.full,
     required this.profile,
+    this.reason,
     this.onSilence,
   });
 
@@ -221,6 +231,7 @@ class LinkBanner extends StatelessWidget {
   final bool ended;
   final bool full;
   final SubjectProfile profile;
+  final AlarmReason? reason;
   final VoidCallback? onSilence;
 
   @override
@@ -233,7 +244,10 @@ class LinkBanner extends StatelessWidget {
       LinkHealth.connecting => 'Connecting',
       LinkHealth.live => 'Listening',
       LinkHealth.unsteady => 'The connection is unsteady',
-      LinkHealth.lost => profile.lostMessage,
+      LinkHealth.lost => [
+        profile.lostMessage,
+        if (reason case final reason?) CaregiverGuard.explain(reason),
+      ].join('\n'),
     };
     return Semantics(
       liveRegion: true,
@@ -285,6 +299,51 @@ class BatteryWarning extends StatelessWidget {
           style: TextStyle(color: colors.onErrorContainer, fontSize: 16),
         ),
       ),
+    );
+  }
+}
+
+/// Says when the alarm can be heard, and when it cannot.
+class AlarmAdvice extends StatelessWidget {
+  const AlarmAdvice({
+    super.key,
+    required this.background,
+    required this.volume,
+    required this.iPhone,
+  });
+
+  final bool background;
+
+  /// From 0 to 1, or null if unknown.
+  final double? volume;
+  final bool iPhone;
+
+  @override
+  Widget build(BuildContext context) {
+    final lines = [
+      background
+          ? 'You can lock this phone. An alarm sounds if the other phone can '
+                'no longer be heard.'
+          : 'Keep this screen open, or the alarm may not sound.',
+      if (iPhone) ...[
+        'The alarm sounds on silent too. But swiping Lullacast away stops it, '
+            'and the notice you then get is quiet on silent.',
+      ] else
+        'The alarm sounds on silent too, but not if Do Not Disturb blocks '
+            'alarms.',
+      if (volume case final volume? when volume < 0.4)
+        iPhone
+            ? 'The volume is low. Turn it up to hear the alarm.'
+            : 'The alarm volume is low. Turn it up in your sound settings.',
+    ];
+    return Column(
+      children: [
+        for (final line in lines)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(line, textAlign: TextAlign.center),
+          ),
+      ],
     );
   }
 }

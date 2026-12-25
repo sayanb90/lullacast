@@ -63,7 +63,7 @@ class StationSession extends ChangeNotifier {
     });
     await _askForCamera();
     if (_stopped) return;
-    background = await Background.start(profile, camera: _cameraReady);
+    background = await Background.startStation(profile, camera: _cameraReady);
     if (_stopped) return Background.stop();
     final secret = Pairing.newSecret();
     final lan = _lan = await LanStation.start(secret: secret);

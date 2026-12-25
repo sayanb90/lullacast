@@ -44,8 +44,24 @@ jobs:
           name: lullacast-android-test
           path: apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
           retention-days: 14
+  iphone:
+    # Only that it builds. Signing, and how it behaves, need a Mac and a real phone.
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4
+          cache: true
+      - run: flutter build ios --debug --no-codesign
+        working-directory: apps/mobile
   android-background:
-    # Checks that the Station keeps listening with the screen off and the app swiped away.
+    # Drives a real Android system with its screen off.
+    strategy:
+      fail-fast: false
+      matrix:
+        phone: [background, caregiver]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -78,4 +94,4 @@ jobs:
           arch: x86_64
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -allow-host-audio -camera-back emulated -camera-front emulated
           disable-animations: true
-          script: apps/mobile/tool/android_background_test.sh
+          script: apps/mobile/tool/android_${{ matrix.phone }}_test.sh
