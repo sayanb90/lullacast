@@ -1,0 +1,37 @@
+# The VPS is shared and small, so this service is held to a fixed share of it.
+# Settings are in README.md. The relay stays off until .env gives it a key.
+name: lullacast
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      GOMEMLIMIT: 80MiB
+      GOMAXPROCS: 1
+      # Right only because the port below is closed to everyone but the
+      # server's own HTTPS proxy.
+      TRUST_PROXY: "true"
+    ports:
+      - 127.0.0.1:8080:8080
+    volumes:
+      - state:/data
+    mem_limit: 96m
+    memswap_limit: 96m
+    cpus: 0.25
+    pids_limit: 64
+    ulimits:
+      nofile: 4096
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+volumes:
+  state:
