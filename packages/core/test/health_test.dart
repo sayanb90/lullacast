@@ -108,4 +108,29 @@ void main() {
     mic.energy(0.2);
     expect(mic.hearing, isTrue);
   });
+
+  group('MicReading', () {
+    bool hears({int buffer = 0, int sound = 0, bool silenced = false}) =>
+        MicReading(
+          sinceBuffer: Duration(seconds: buffer),
+          sinceSound: Duration(seconds: sound),
+          silenced: silenced,
+        ).hearing;
+
+    test('a working microphone in a room', () => expect(hears(), isTrue));
+    test('silenced by the system is noticed quickly', () {
+      expect(hears(sound: 4, silenced: true), isTrue);
+      expect(hears(sound: 5, silenced: true), isFalse);
+    });
+    test('another app being silenced does not matter', () {
+      expect(hears(silenced: true), isTrue);
+    });
+    test('a very quiet room gets the benefit of the doubt, for a while', () {
+      expect(hears(sound: 59), isTrue);
+      expect(hears(sound: 60), isFalse);
+    });
+    test('a recording that stops is dead', () {
+      expect(hears(buffer: 10), isFalse);
+    });
+  });
 }

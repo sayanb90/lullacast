@@ -9,8 +9,8 @@ class SubjectProfile {
     required this.subject,
     required this.stationHint,
     required this.lostMessage,
-    required this.seedColor,
     required this.dark,
+    required this.colors,
   });
 
   /// Stored and sent between phones: never change one that has shipped.
@@ -23,8 +23,58 @@ class SubjectProfile {
   final String subject;
   final String stationHint;
   final String lostMessage;
-  final int seedColor;
   final bool dark;
+  final ProfileColors colors;
+}
+
+/// The look of one profile, as 0xAARRGGBB.
+///
+/// Drawn in `design/palette.json`, and written here by `design/export.js`.
+/// Every `on` colour is for words on top of the colour it is named after.
+class ProfileColors {
+  const ProfileColors({
+    required this.background,
+    required this.banner,
+    required this.text,
+    required this.outline,
+    required this.control,
+    required this.onControl,
+    required this.quiet,
+    required this.onQuiet,
+    required this.talking,
+    required this.onTalking,
+    required this.alarm,
+    required this.onAlarm,
+    required this.warning,
+    required this.onWarning,
+  });
+
+  final int background;
+
+  /// Behind "Listening". Must look nothing like [alarm].
+  final int banner;
+  final int text;
+  final int outline;
+
+  /// The main button, and "Hold to talk" while it is not held.
+  final int control;
+  final int onControl;
+
+  /// Buttons that matter less.
+  final int quiet;
+  final int onQuiet;
+
+  /// "Hold to talk" while it is held. Must look nothing like [control].
+  final int talking;
+  final int onTalking;
+
+  /// We can no longer hear them. Nothing else may use it.
+  final int alarm;
+  final int onAlarm;
+
+  /// Something needs doing soon, such as plugging a phone in.
+  final int warning;
+  final int onWarning;
 }
 
 const babyProfile = SubjectProfile(
@@ -35,8 +85,23 @@ const babyProfile = SubjectProfile(
       'Plug it in, keep it out of reach and at least a metre from the cot, '
       'with the cable tucked away.',
   lostMessage: 'We can no longer hear your baby. Please check on them.',
-  seedColor: 0xFF7C83DB,
   dark: true,
+  colors: ProfileColors(
+    background: 0xFF0F1522,
+    banner: 0xFF232C40,
+    text: 0xFFE9E4DA,
+    outline: 0xFF8A94AB,
+    control: 0xFFEBD9BC,
+    onControl: 0xFF2B2010,
+    quiet: 0xFF35415C,
+    onQuiet: 0xFFE6E9F2,
+    talking: 0xFF8CCBEA,
+    onTalking: 0xFF06293A,
+    alarm: 0xFFFF6B40,
+    onAlarm: 0xFF240700,
+    warning: 0xFF5A2A1C,
+    onWarning: 0xFFFFE0D4,
+  ),
 );
 
 const petProfile = SubjectProfile(
@@ -47,8 +112,23 @@ const petProfile = SubjectProfile(
       'Plug it in and place it above nose height, with the cable where it '
       'cannot be chewed.',
   lostMessage: 'We can no longer hear your pet.',
-  seedColor: 0xFFE8833A,
   dark: false,
+  colors: ProfileColors(
+    background: 0xFFF5F6F1,
+    banner: 0xFFDFE6DE,
+    text: 0xFF1B211E,
+    outline: 0xFF66716C,
+    control: 0xFF12504A,
+    onControl: 0xFFFFFFFF,
+    quiet: 0xFFCFE0DA,
+    onQuiet: 0xFF12312D,
+    talking: 0xFF2A66CF,
+    onTalking: 0xFFFFFFFF,
+    alarm: 0xFFB3200E,
+    onAlarm: 0xFFFFFFFF,
+    warning: 0xFFFFD9A8,
+    onWarning: 0xFF3D2200,
+  ),
 );
 
 const subjectProfiles = [babyProfile, petProfile];
