@@ -29,7 +29,7 @@ class SubjectProfile {
 
 /// The look of one profile, as 0xAARRGGBB.
 ///
-/// Drawn in `design/palettes.json`, and written here by `design/export.js`.
+/// Drawn in `design/palette.json`, and written here by `design/export.js`.
 /// Every `on` colour is for words on top of the colour it is named after.
 class ProfileColors {
   const ProfileColors({

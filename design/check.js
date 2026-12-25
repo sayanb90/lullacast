@@ -1,6 +1,6 @@
 // Prints every contrast the app relies on, and how far the alarm stays from
 // the other colours under each kind of colour blindness. Fails below the limit.
-const palettes = require('./palettes.json');
+const palette = require('./palette.json');
 
 const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 const linear = (hex) => channels(hex).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
@@ -49,16 +49,14 @@ const FAR_ENOUGH = 20;
 
 let failed = false;
 const mark = (ok) => { if (!ok) failed = true; return ok ? '' : ' FAIL'; };
-for (const [id, direction] of Object.entries(palettes)) {
-  console.log(`\n## ${direction.name} (${id})\n\n| Contrast | Needs | Baby | Pet |\n|---|---|---|---|`);
-  for (const [what, a, b, needs] of pairs) {
-    const cell = (m) => { const c = contrast(direction[m][a], direction[m][b]); return (Math.floor(c * 10) / 10).toFixed(1) + mark(c >= needs); };
-    console.log(`| ${what} | ${needs} | ${cell('baby')} | ${cell('pet')} |`);
-  }
-  console.log(`\n| Alarm colour distance (needs ${FAR_ENOUGH}) | ${Object.keys(vision).join(' | ')} |\n|---|---|---|---|---|`);
-  for (const mode of ['baby', 'pet']) for (const other of ['banner', 'control', 'talking', 'warning']) {
-    const cells = Object.keys(vision).map((s) => { const d = distance(direction[mode].alarm, direction[mode][other], s); return Math.floor(d) + mark(d >= FAR_ENOUGH); });
-    console.log(`| ${mode}: alarm and ${other} | ${cells.join(' | ')} |`);
-  }
+console.log(`| Contrast | Needs | Baby | Pet |\n|---|---|---|---|`);
+for (const [what, a, b, needs] of pairs) {
+  const cell = (m) => { const c = contrast(palette[m][a], palette[m][b]); return (Math.floor(c * 10) / 10).toFixed(1) + mark(c >= needs); };
+  console.log(`| ${what} | ${needs} | ${cell('baby')} | ${cell('pet')} |`);
+}
+console.log(`\n| Alarm colour distance (needs ${FAR_ENOUGH}) | ${Object.keys(vision).join(' | ')} |\n|---|---|---|---|---|`);
+for (const mode of ['baby', 'pet']) for (const other of ['banner', 'control', 'talking', 'warning']) {
+  const cells = Object.keys(vision).map((s) => { const d = distance(palette[mode].alarm, palette[mode][other], s); return Math.floor(d) + mark(d >= FAR_ENOUGH); });
+  console.log(`| ${mode}: alarm and ${other} | ${cells.join(' | ')} |`);
 }
 process.exitCode = failed ? 1 : 0;

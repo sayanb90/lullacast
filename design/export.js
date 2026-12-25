@@ -1,19 +1,12 @@
-// Applies one direction to the app: node export.js <ajar|string|basket>
-//
-// From icons/<direction>.svg and palettes.json it writes every icon and launch
-// picture for Android and iPhone, and the colours in packages/profiles.
+// From icon.svg and palette.json, writes every icon and launch picture for
+// Android and iPhone, and the colours in packages/profiles.
 // Drawings may use only <path> with a plain fill, so that Android's vector
 // format can hold exactly the same shapes.
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const palettes = require('./palettes.json');
+const palette = require('./palette.json');
 
-const direction = process.argv[2];
-if (!Object.hasOwn(palettes, direction)) {
-  console.error(`Usage: node export.js <${Object.keys(palettes).join('|')}>`);
-  process.exit(2);
-}
 const root = path.join(__dirname, '..');
 const res = path.join(root, 'apps/mobile/android/app/src/main/res');
 const runner = path.join(root, 'apps/mobile/ios/Runner');
@@ -22,7 +15,7 @@ const write = (file, data) => {
   fs.writeFileSync(file, data);
 };
 
-const drawing = fs.readFileSync(path.join(__dirname, 'icons', `${direction}.svg`), 'utf8');
+const drawing = fs.readFileSync(path.join(__dirname, 'icon.svg'), 'utf8');
 const layer = (id) => {
   const body = drawing.match(new RegExp(`<g id="${id}">([\\s\\S]*?)</g>`))[1];
   return [...body.matchAll(/<path fill="(#\w{6})" d="([^"]+)"\/>/g)].map(([, fill, d]) => ({ fill, d }));
@@ -30,7 +23,21 @@ const layer = (id) => {
 const background = layer('background');
 const foreground = layer('foreground');
 const monochrome = layer('monochrome');
-const night = palettes[direction].baby.background;
+
+// Android may cut an icon to any shape that keeps a circle 66 units wide.
+for (const { d } of [...foreground, ...monochrome]) {
+  let [x, y] = [0, 0];
+  for (const [, command, numbers] of d.matchAll(/([A-Z])([-\d.,]*)/g)) {
+    const [a, b] = numbers.split(',').map(Number);
+    if (command === 'M' || command === 'L') [x, y] = [a, b];
+    else if (command === 'H') x = a;
+    else if (command === 'V') y = a;
+    else if (command !== 'Z') throw new Error(`Draw with M, L, H, V and Z only: ${d}`);
+    if (Math.hypot(x - 54, y - 54) > 33) throw new Error(`${x},${y} is outside the safe zone`);
+  }
+}
+
+const night = palette.baby.background;
 
 // The launch drawing is dimmed, because it may light up a dark room.
 const mix = (a, b, share) =>
@@ -61,7 +68,7 @@ ${body.map((line) => `    ${line}`).join('\n')}
 write(path.join(res, 'drawable/ic_launcher_foreground.xml'), vector(foreground));
 write(path.join(res, 'drawable/ic_launcher_monochrome.xml'), vector(monochrome));
 write(path.join(res, 'drawable/launch_mark.xml'), vector(dimmed, { dp: 288 }));
-write(path.join(res, 'drawable/ic_listening.xml'), vector(monochrome, { dp: 24, view: 56 }));
+write(path.join(res, 'drawable/ic_listening.xml'), vector(monochrome, { dp: 24, view: 50 }));
 write(path.join(res, 'values/colors.xml'), `<?xml version="1.0" encoding="utf-8"?>
 ${note}
 <resources>
@@ -84,7 +91,7 @@ const profiles = path.join(root, 'packages/profiles/lib/src/subject_profile.dart
 let dart = fs.readFileSync(profiles, 'utf8');
 for (const mode of ['baby', 'pet']) {
   dart = dart.replace(new RegExp(`const ${mode}Profile = [\\s\\S]*?\\n\\);`), (block) => {
-    for (const [name, hex] of Object.entries(palettes[direction][mode])) {
+    for (const [name, hex] of Object.entries(palette[mode])) {
       const line = new RegExp(`(\\b${name}: 0xFF)\\w{6}`);
       if (!line.test(block)) throw new Error(`${mode}Profile has no ${name}`);
       block = block.replace(line, `$1${hex.slice(1)}`);
@@ -114,17 +121,17 @@ const icon = [...background, ...foreground];
 
   // Android 7 and older, which have no adaptive icons.
   for (const [density, scale] of Object.entries({ mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 })) {
-    await picture(path.join(res, `mipmap-${density}/ic_launcher.png`), 48 * scale, svg(icon, 72, 22), true);
+    await picture(path.join(res, `mipmap-${density}/ic_launcher.png`), 48 * scale, svg(icon, 64, 22), true);
   }
   // Apple cuts the corners itself and refuses transparency.
   const set = path.join(runner, 'Assets.xcassets/AppIcon.appiconset');
   for (const { size, scale, filename } of JSON.parse(fs.readFileSync(path.join(set, 'Contents.json'), 'utf8')).images) {
-    await picture(path.join(set, filename), Math.round(parseFloat(size) * parseInt(scale, 10)), svg(icon, 72), false);
+    await picture(path.join(set, filename), Math.round(parseFloat(size) * parseInt(scale, 10)), svg(icon, 64), false);
   }
   for (const scale of [1, 2, 3]) {
     const suffix = scale === 1 ? '' : `@${scale}x`;
     await picture(path.join(runner, `Assets.xcassets/LaunchImage.imageset/LaunchImage${suffix}.png`), 192 * scale, svg(dimmed, 72), true);
   }
   await browser.close();
-  console.log(`Applied "${palettes[direction].name}".`);
+  console.log('Exported.');
 })();

@@ -1,25 +1,20 @@
 # Lullacast's look
 
+"Door ajar": you leave the door ajar so that you can hear them. The light makes an L.
+
 | File | What |
 |---|---|
-| `icons/*.svg` | One drawing per direction, with a background, a foreground and a single-colour layer |
-| `palettes.json` | The baby and pet colours of each direction |
-| `export.js` | Applies one direction: every Android and iPhone icon, the launch screens, and the colours in `packages/profiles` |
+| `icon.svg` | The drawing: a background, a foreground and a single-colour layer |
+| `palette.json` | The baby and pet colours |
+| `export.js` | Writes every Android and iPhone icon, the launch screens, and the colours in `packages/profiles` |
 | `check.js` | Measures contrast (WCAG AA) and how far the alarm stays from other colours under colour blindness |
-| `pictures/` | The three directions on the real screens |
+| `pictures/` | How it looks on the real screens |
 
-Direction A, "Door ajar", is applied. To try another, with Node and [Playwright](https://playwright.dev) (`npm install -g playwright`):
+Change `icon.svg` or `palette.json`, never the exported files. Then, with Node and [Playwright](https://playwright.dev)
+(`npm install -g playwright`):
 
     node design/check.js
-    node design/export.js string     # or basket, or ajar
-
-Then run the app. Change the drawing or `palettes.json`, never the exported files.
-
-## The directions
-
-- **A. Door ajar** (recommended). You leave the door ajar so that you can hear them. The light makes an L.
-- **B. Two cups and a string.** Two phones joined directly, with nothing in between.
-- **C. Basket.** Someone small, held. It could be a cot or a pet's bed.
+    node design/export.js
 
 ## Rules
 
