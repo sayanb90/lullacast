@@ -3,15 +3,14 @@
 # microphone or connection dies. The Station is a second copy of the app on the same device.
 #
 # The microphone must hear something. On an emulator, start it with -grpc 8554 and run
-# tool/emulator_microphone.py 8554 beside it.
+# tool/emulator_sound.py room 8554 beside it.
 source "$(dirname "$0")/android_test_lib.sh"
 other="$app.otherphone"
 
+# Listens to the speaker itself.
 alarm_sounding() {
-  "$adb" shell dumpsys audio | grep 'state:started' | grep 'USAGE_ALARM' > /dev/null
+  "${SOUND_PYTHON:-python3}" tool/emulator_sound.py alarm 8554
 }
-
-players() { "$adb" shell dumpsys audio | grep -E 'piid:|player piid' | tail -25 | sed 's/^/    /' || true; }
 
 stopped_notice_waiting() {
   "$adb" shell dumpsys alarm | grep -E "^ *tag=.*$app/.*StoppedReceiver" > /dev/null
@@ -23,6 +22,7 @@ act() {
     lock) "$adb" shell input keyevent KEYCODE_SLEEP ;;
     swipe-away) swipe_away "$app" ;;
     expect-status)
+      if alarm_sounding; then fail 'it rings although nothing is wrong'; fi
       in_foreground "$app" || fail 'the service is not in the foreground'
       shows "$app" 'Listening to your baby' || fail 'the notification does not say it is listening'
       stopped_notice_waiting || fail 'nothing would say that the app had stopped' ;;
@@ -31,7 +31,7 @@ act() {
     stop-other-phone) "$adb" shell am force-stop "$other" ;;
     expect-alarm)
       sleep 2
-      alarm_sounding || { players; fail 'no alarm sound is playing'; }
+      alarm_sounding || fail 'no alarm comes out of the speaker'
       shows "$app" 'We can no longer hear your baby' || fail 'no notification says why it rings'
       if shows "$app" 'Listening to your baby'; then fail 'it still claims to be listening'; fi ;;
     press-silence)

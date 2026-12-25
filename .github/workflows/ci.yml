@@ -79,17 +79,19 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Prepare a microphone for the emulator
+      - name: Prepare a room and an ear for the emulator
         run: |
-          python3 -m venv /tmp/microphone && /tmp/microphone/bin/pip install -q grpcio==1.* grpcio-tools==1.*
+          python3 -m venv /tmp/sound && /tmp/sound/bin/pip install -q grpcio==1.* grpcio-tools==1.*
       - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          SOUND_PYTHON: /tmp/sound/bin/python
         with:
           api-level: 34
           arch: x86_64
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -grpc 8554 -camera-back emulated -camera-front emulated
           disable-animations: true
           script: |
-            /tmp/microphone/bin/python apps/mobile/tool/emulator_microphone.py 8554 > /tmp/microphone.log 2>&1 &
+            /tmp/sound/bin/python apps/mobile/tool/emulator_sound.py room 8554 > /tmp/sound.log 2>&1 &
             apps/mobile/tool/android_${{ matrix.phone }}_test.sh
       - if: failure()
-        run: tail -20 /tmp/microphone.log
+        run: tail -20 /tmp/sound.log
