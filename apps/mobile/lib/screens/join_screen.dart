@@ -70,8 +70,8 @@ class _JoinScreenState extends State<JoinScreen> {
               children: [
                 Text(
                   _problem ??
-                      'On the other phone, choose "Stay with", then point this '
-                          'camera at its code.',
+                      'On the other phone, tap "Stay with your baby" or "Stay '
+                          'with your pet". Then scan the code it shows.',
                   textAlign: TextAlign.center,
                 ),
                 TextButton(
