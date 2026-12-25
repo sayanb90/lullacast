@@ -1,0 +1,32 @@
+name: lullacast
+description: Phone-to-phone monitor for babies and pets.
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  audioplayers: ^6.0.0
+  flutter:
+    sdk: flutter
+  flutter_webrtc: ^1.8.0
+  lullacast_core:
+    path: ../../packages/core
+  lullacast_profiles:
+    path: ../../packages/profiles
+  material_ui: ^1.1.0
+  mobile_scanner: ^7.5.1
+  qr_flutter: ^4.1.0
+  wakelock_plus: ^1.8.2
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/alarm.wav
