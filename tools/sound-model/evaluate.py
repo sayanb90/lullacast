@@ -46,6 +46,9 @@ THRESHOLDS = np.round(np.concatenate([np.arange(0.02, 0.1, 0.01), np.arange(0.1,
 MAX_ALARMS_PER_HOUR = 0.1  # on the long recordings: about one a night
 MAX_EVERYDAY = 0.02  # share of everyday clips that alarm, over all five versions
 MAX_HAPPY_BABY = 0.10  # the same for happy babies alone, the closest thing to a cry
+# Also measured on the held-out part: thresholds proposed after the tuned one was seen to alarm too often there. Such a
+# threshold has not been tested on fresh data.
+RAISED = {("pet", "ced-tiny"): 0.40}
 # A family dog is not a baby, and a baby is not a pet: counted, but shown apart from everyday sounds.
 OTHER_SUBJECT = {"baby": CATCH["pet"], "pet": CATCH["baby"]}
 
@@ -80,6 +83,10 @@ class Setup:
     def curve(self, item_id: str, version: str = VERSIONS[0]) -> np.ndarray:
         scores = self.data["scores"][item_id][version][:, self.columns].max(axis=1)
         return sustained(scores, *self.rule, self.hop)
+
+    def shares(self, clips: list[dict], version: str) -> np.ndarray:
+        """Share of the clips that alarm, at each threshold."""
+        return (self.peaks(clips, version)[:, None] >= THRESHOLDS).mean(axis=0)
 
     def peaks(self, clips: list[dict], version: str) -> np.ndarray:
         """The highest threshold at which each clip would still raise an alarm."""
@@ -116,7 +123,7 @@ def share_interval(clips: list[dict], hit: np.ndarray) -> tuple[float, float]:
 def catch_score(setup: Setup, clips: list[dict]) -> np.ndarray:
     """Share caught at each threshold: every sound to catch and every version of it weighs the same."""
     groups = [v for k, v in by_label(clips).items() if k in CATCH[setup.profile]]
-    return np.mean([[(setup.peaks(g, v) >= t).mean() for t in THRESHOLDS] for g in groups for v in VERSIONS], axis=0)
+    return np.mean([setup.shares(g, v) for g in groups for v in VERSIONS], axis=0)
 
 
 def alarm_rate(setup: Setup, long: list[dict]) -> np.ndarray:
@@ -130,7 +137,7 @@ def everyday(profile: str, clips: list[dict]) -> list[dict]:
 
 
 def false_share(setup: Setup, clips: list[dict]) -> np.ndarray:
-    return np.mean([[(setup.peaks(clips, v) >= t).mean() for t in THRESHOLDS] for v in VERSIONS], axis=0)
+    return np.mean([setup.shares(clips, v) for v in VERSIONS], axis=0)
 
 
 def tune(model, data, profile, clips, long) -> list[dict]:
@@ -303,6 +310,11 @@ def main() -> int:
             if options and held_out:
                 found = measure(model, held_out, profile, options[0], part("clip", "test"), part("long", "test"))
                 results[profile][model] = {"choice": options[0], "runners_up": options[1:4], "held_out": found}
+                if (profile, model) in RAISED:
+                    choice = {k: options[0][k] for k in ("group", "hold_s", "within_s")}
+                    choice["threshold"] = RAISED[profile, model]
+                    found = measure(model, held_out, profile, choice, part("clip", "test"), part("long", "test"))
+                    results[profile][f"{model}, raised threshold"] = {"choice": choice, "held_out": found}
     if not args.tuning_only:
         (HERE / "results").mkdir(exist_ok=True)
         (HERE / "results" / "results.json").write_text(json.dumps(results, indent=1) + "\n")

@@ -1,0 +1,24 @@
+{
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "threads": 1,
+  "models": {
+    "yamnet": {
+      "bytes": 4126810,
+      "window_s": 0.975,
+      "hop_s": 0.4875,
+      "ms_per_second_of_sound": 2.52
+    },
+    "ced-tiny": {
+      "bytes": 6133417,
+      "window_s": 3.0,
+      "hop_s": 1.0,
+      "ms_per_second_of_sound": 14.37
+    },
+    "ced-mini": {
+      "bytes": 10451715,
+      "window_s": 3.0,
+      "hop_s": 1.0,
+      "ms_per_second_of_sound": 15.45
+    }
+  }
+}

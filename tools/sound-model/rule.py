@@ -28,9 +28,9 @@ def sustained(scores: np.ndarray, hold: float, within: float, hop: float) -> np.
 
 def alarms(sustained_scores: np.ndarray, threshold: float, hop: float) -> list[int]:
     """Windows at which an alarm starts."""
-    out, quiet_until = [], -1.0
-    for i in np.flatnonzero(sustained_scores >= threshold):
-        if i * hop >= quiet_until:
-            out.append(int(i))
-            quiet_until = i * hop + COOLDOWN_SECONDS
+    high = np.flatnonzero(sustained_scores >= threshold)
+    out, i = [], 0
+    while i < len(high):
+        out.append(int(high[i]))
+        i = np.searchsorted(high, high[i] + COOLDOWN_SECONDS / hop - 1e-9)
     return out
