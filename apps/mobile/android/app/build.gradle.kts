@@ -48,3 +48,9 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Only to compile MicrophoneMonitor. flutter_webrtc brings the real one, so keep the versions
+    // the same.
+    compileOnly("io.github.webrtc-sdk:android:150.7871.10")
+}

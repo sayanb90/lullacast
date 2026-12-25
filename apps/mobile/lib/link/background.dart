@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:lullacast_core/lullacast_core.dart';
 import 'package:lullacast_profiles/lullacast_profiles.dart';
 
 /// What the phone's own system does for us while the screen is off.
@@ -89,6 +90,28 @@ abstract final class Background {
     if (reading case {'level': final int level, 'charging': final bool charging}
         when level >= 0 && level <= 100) {
       return (level: level, charging: charging);
+    }
+    return null;
+  }
+
+  /// What the microphone behind this WebRTC track really delivers, or null
+  /// where the phone cannot tell us.
+  static Future<MicReading?> microphone(String trackId) async {
+    if (!_android) return null;
+    final reading = await _channel.invokeMapMethod<String, Object>(
+      'microphone',
+      {'track': trackId},
+    );
+    if (reading case {
+      'sinceBuffer': final int buffer,
+      'sinceSound': final int sound,
+      'silenced': final bool silenced,
+    }) {
+      return MicReading(
+        sinceBuffer: Duration(milliseconds: buffer),
+        sinceSound: Duration(milliseconds: sound),
+        silenced: silenced,
+      );
     }
     return null;
   }

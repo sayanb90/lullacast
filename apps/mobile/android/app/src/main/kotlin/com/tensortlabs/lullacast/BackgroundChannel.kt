@@ -81,6 +81,10 @@ object BackgroundChannel {
                 )
                 return
             }
+            "microphone" -> {
+                result.success(MicrophoneMonitor.read(app, text("track")))
+                return
+            }
             "alarmVolume" -> {
                 val audio = app.getSystemService(AudioManager::class.java)
                 val loudest = audio.getStreamMaxVolume(AudioManager.STREAM_ALARM)

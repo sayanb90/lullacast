@@ -83,12 +83,16 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q pulseaudio
           pulseaudio --start --exit-idle-time=-1
+          # The emulator looks for the sound server in a place of its own, so point it here.
+          pactl load-module module-native-protocol-unix auth-anonymous=1 socket=/tmp/pulse.sock
           pactl load-module module-null-sink sink_name=room
           pactl load-module module-null-sink sink_name=speaker
           pactl set-default-source room.monitor
           pactl set-default-sink speaker
           nohup pacat --playback -d room --volume=6000 /dev/urandom > /dev/null 2>&1 &
       - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          PULSE_SERVER: unix:/tmp/pulse.sock
         with:
           api-level: 34
           arch: x86_64

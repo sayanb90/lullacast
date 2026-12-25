@@ -71,7 +71,13 @@ void main() {
 
       // First prove the checks below can fail: Android cuts the microphone
       // off, as it would without the service, and only silence is left.
-      debugPrint('LULLACAST_OK mic: ${await station.describeMicrophone()}');
+      final working = (await station.readMicrophone())!;
+      debugPrint('LULLACAST_OK mic: $working');
+      expect(
+        working.sinceSound,
+        lessThan(const Duration(seconds: 2)),
+        reason: 'this device needs a working microphone in a noisy room',
+      );
       await outside('mute-microphone', seconds: 1);
       final muted = Stopwatch()..start();
       while (caregiver.health != LinkHealth.lost) {
@@ -79,7 +85,7 @@ void main() {
           fail('Timed out: no alarm for a silenced microphone');
         }
         await Future<void>.delayed(const Duration(seconds: 4));
-        debugPrint('LULLACAST_OK mic: ${await station.describeMicrophone()}');
+        debugPrint('LULLACAST_OK mic: ${await station.readMicrophone()}');
       }
       expect(caregiver.status!.micHearing, isFalse);
       debugPrint(

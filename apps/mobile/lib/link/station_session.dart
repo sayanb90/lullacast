@@ -207,38 +207,31 @@ class StationSession extends ChangeNotifier {
     _notify();
   }
 
-  /// What WebRTC says about the microphone, for tests to print.
   @visibleForTesting
-  Future<String> describeMicrophone() async {
-    final peer = _caregivers.firstOrNull?.peer;
-    final values = [
-      for (final field in [
-        'totalAudioEnergy',
-        'audioLevel',
-        'totalSamplesDuration',
-      ])
-        '$field=${await peer?.audioStat('media-source', field)}',
-    ];
-    return values.join(' ');
+  Future<MicReading?> readMicrophone() async {
+    final id = _audio?.getAudioTracks().firstOrNull?.id;
+    return id == null ? null : Background.microphone(id);
   }
 
   Future<void> _beat() async {
     if (_caregivers.isEmpty) return;
     final battery = await Background.battery;
+    final microphone = await readMicrophone();
     await Future.wait([
-      for (final c in _caregivers.toList()) _sendStatus(c, battery),
+      for (final c in _caregivers.toList()) _sendStatus(c, battery, microphone),
     ]);
   }
 
   Future<void> _sendStatus(
     _Caregiver to,
     ({int level, bool charging})? battery,
+    MicReading? microphone,
   ) async {
     final energy = await to.peer.audioStat('media-source', 'totalAudioEnergy');
     if (energy != null) to.mic.energy(energy);
     to.peer.send(
       StationStatus(
-        micHearing: to.mic.hearing,
+        micHearing: microphone?.hearing ?? to.mic.hearing,
         videoOn: cameraOn,
         frontCamera: _front,
         cameraReady: _cameraReady,
