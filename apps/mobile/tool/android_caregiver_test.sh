@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 # The Caregiver's phone, locked, keeps playing sound, and rings and says why when the Station's
-# microphone or connection dies. The Station is a second copy of the app on the same device.
+# microphone or connection dies. The Station is a second copy of the app on the same device. Needs an
+# emulator.
 #
 # The microphone must hear something. On an emulator, start it with -grpc 8554 and run
 # tool/emulator_sound.py room 8554 beside it.
 source "$(dirname "$0")/android_test_lib.sh"
 other="$app.otherphone"
+
+# Only the system may press a button in the app's notification, so act as the system. It restarts the
+# connection to the phone, so do it before following the log. Phones from a shop do not allow it.
+"$adb" root > /dev/null
+"$adb" wait-for-device
 
 # Listens to the speaker itself.
 alarm_sounding() {
@@ -35,7 +41,6 @@ act() {
       shows "$app" 'We can no longer hear your baby' || fail 'no notification says why it rings'
       if shows "$app" 'Listening to your baby'; then fail 'it still claims to be listening'; fi ;;
     press-silence)
-      "$adb" root > /dev/null; "$adb" wait-for-device
       "$adb" shell am broadcast -n "$app/$app.SilenceReceiver" > /dev/null ;;
     expect-quiet)
       if alarm_sounding; then fail 'the alarm still sounds'; fi
