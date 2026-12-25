@@ -56,13 +56,14 @@ fail() {
 # Calls `act <action>` for each LULLACAST_DO line, until the test reports how it went.
 follow() {
   local line
-  while IFS= read -r line; do
+  # On its own channel, because adb would otherwise swallow the lines still to come.
+  while IFS= read -r line <&3; do
     case "$line" in
-      *LULLACAST_DO*) act "$(echo "${line##*LULLACAST_DO }" | tr -d '\r')" ;;
+      *'LULLACAST_DO '*) act "$(echo "${line##*LULLACAST_DO }" | tr -d '\r')" ;;
       *LULLACAST_OK*) echo "ok:${line##*LULLACAST_OK}" ;;
       *LULLACAST_DONE*) echo PASSED; return 0 ;;
       *'EXCEPTION CAUGHT'* | *'Timed out:'* | *'FATAL EXCEPTION'* | *'Some tests failed'*) fail "$line" ;;
     esac
-  done < <(timeout "${LIMIT:-900}" "$adb" logcat -v raw flutter:V AndroidRuntime:E '*:S')
+  done 3< <(timeout "${LIMIT:-900}" "$adb" logcat -v raw flutter:V AndroidRuntime:E '*:S')
   fail 'no result in time'
 }

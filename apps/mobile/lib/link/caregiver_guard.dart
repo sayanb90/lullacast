@@ -45,6 +45,8 @@ class CaregiverGuard with WidgetsBindingObserver, ChangeNotifier {
     try {
       await _alarm.setAudioContext(_loud);
       await _alarm.setReleaseMode(ReleaseMode.loop);
+      // Loaded now, so that ringing later needs no files and no waiting.
+      await _alarm.setSource(AssetSource('alarm.wav'));
       if (_isIPhone) {
         // iOS freezes an app within seconds of its sound stopping, which is
         // exactly when the link has died and the alarm is needed.
@@ -115,8 +117,9 @@ class CaregiverGuard with WidgetsBindingObserver, ChangeNotifier {
     if (on == _sounding) return;
     _sounding = on;
     unawaited(
-      (on ? _alarm.play(AssetSource('alarm.wav'), volume: 1) : _alarm.stop())
-          .catchError((Object e) => debugPrint('Alarm sound: $e')),
+      (on ? _alarm.resume() : _alarm.stop()).catchError(
+        (Object e) => debugPrint('Alarm sound: $e'),
+      ),
     );
   }
 

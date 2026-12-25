@@ -11,6 +11,8 @@ alarm_sounding() {
   "$adb" shell dumpsys audio | grep 'state:started' | grep 'USAGE_ALARM' > /dev/null
 }
 
+players() { "$adb" shell dumpsys audio | grep -E 'piid:|player piid' | tail -25 | sed 's/^/    /' || true; }
+
 stopped_notice_waiting() {
   "$adb" shell dumpsys alarm | grep -E "^ *tag=.*$app/.*StoppedReceiver" > /dev/null
 }
@@ -29,7 +31,7 @@ act() {
     stop-other-phone) "$adb" shell am force-stop "$other" ;;
     expect-alarm)
       sleep 2
-      alarm_sounding || fail 'no alarm sound is playing'
+      alarm_sounding || { players; fail 'no alarm sound is playing'; }
       shows "$app" 'We can no longer hear your baby' || fail 'no notification says why it rings'
       if shows "$app" 'Listening to your baby'; then fail 'it still claims to be listening'; fi ;;
     press-silence)
