@@ -6,3 +6,4 @@ workspace:
   - apps/mobile
   - packages/core
   - packages/profiles
+  - packages/sounds

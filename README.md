@@ -11,6 +11,7 @@ stay on screen. Do not rely on it to watch over anyone.
 | `apps/mobile` | The Flutter app |
 | `packages/core` | Pairing, signed messages, the same Wi-Fi link, and the rules for when a link counts as lost |
 | `packages/profiles` | What differs between a baby and a pet. A new audience is a new profile |
+| `packages/sounds` | Lullabies and calming sounds, made by our own code. Its README has the rights and the measured levels |
 
 ## Run it
 

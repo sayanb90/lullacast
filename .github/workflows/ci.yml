@@ -22,6 +22,8 @@ jobs:
         working-directory: packages/core
       - run: dart test
         working-directory: packages/profiles
+      - run: dart test
+        working-directory: packages/sounds
       - run: flutter test
         working-directory: apps/mobile
   android:
