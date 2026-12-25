@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- "Door ajar". You leave the door ajar so that you can hear them. The light makes an L. -->
+  <g id="background">
+    <path fill="#141B2B" d="M0,0H108V108H0Z"/>
+  </g>
+  <g id="foreground">
+    <path fill="#3A4868" d="M32.500,31L43,35.500V65.500L32.500,72Z"/>
+    <path fill="#FFD693" d="M45.500,35.500H57.500V66H45.500Z"/>
+    <path fill="#DB9A4C" d="M45.500,65.500H57.500L75.500,77H45.500Z"/>
+  </g>
+  <!-- One colour: the door is an outline, so that the light beside it stays the brightest part. -->
+  <g id="monochrome">
+    <path fill="#FFFFFF" d="M32,31L43.500,36V66L32,72ZM35,35.700V67L40.500,64.200V38Z"/>
+    <path fill="#FFFFFF" d="M46,35.500H58V65.500L76,77H46Z"/>
+  </g>
+</svg>
