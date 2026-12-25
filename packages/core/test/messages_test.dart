@@ -14,6 +14,14 @@ void main() {
       VideoRequest(on: true),
       SwitchCamera(),
       StationStatus(micHearing: true, videoOn: false, frontCamera: true),
+      StationStatus(
+        micHearing: true,
+        videoOn: false,
+        frontCamera: true,
+        cameraReady: false,
+        battery: 40,
+        charging: true,
+      ),
       Goodbye(),
     ];
     for (final m in messages) {
@@ -41,6 +49,31 @@ void main() {
       }),
     );
     expect((m as VideoRequest).on, isTrue);
+  });
+
+  test('a status from the first version still reads', () {
+    final m = LinkMessage.decode(
+      '{"t":"status","b":{"mic":true,"video":false,"front":true}}',
+    );
+    final status = m as StationStatus;
+    expect(status.cameraReady, isTrue);
+    expect(status.battery, isNull);
+    expect(status.batteryRunningOut, isFalse);
+  });
+
+  test('warns only about a low battery that is not charging', () {
+    bool warns(int? battery, bool? charging) => StationStatus(
+      micHearing: true,
+      videoOn: false,
+      frontCamera: false,
+      battery: battery,
+      charging: charging,
+    ).batteryRunningOut;
+    expect(warns(20, false), isTrue);
+    expect(warns(21, false), isFalse);
+    expect(warns(5, true), isFalse);
+    expect(warns(null, false), isFalse);
+    expect(warns(5, null), isFalse);
   });
 
   test('text that is not a message is refused', () {

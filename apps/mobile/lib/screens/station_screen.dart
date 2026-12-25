@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
+import '../link/background.dart';
 import '../link/station_session.dart';
 
 class StationScreen extends StatefulWidget {
@@ -15,22 +16,50 @@ class StationScreen extends StatefulWidget {
   State<StationScreen> createState() => _StationScreenState();
 }
 
-class _StationScreenState extends State<StationScreen> {
+class _StationScreenState extends State<StationScreen>
+    with WidgetsBindingObserver {
   late final _session = StationSession(widget.profile);
   bool _failed = false;
+  bool _batteryRestricted = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WakelockPlus.enable();
-    _session.start().catchError((Object e) {
+    _start();
+  }
+
+  Future<void> _start() async {
+    try {
+      await _session.start();
+    } catch (e) {
       debugPrint('Station did not start: $e');
       if (mounted) setState(() => _failed = true);
-    });
+      return;
+    }
+    if (!mounted || !_session.background) return;
+    // Listening no longer depends on the screen, so let it go dark.
+    WakelockPlus.disable();
+    _checkBattery();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Back from the battery settings, perhaps.
+    if (state == AppLifecycleState.resumed && _session.background) {
+      _checkBattery();
+    }
+  }
+
+  Future<void> _checkBattery() async {
+    final restricted = await Background.batteryRestricted;
+    if (mounted) setState(() => _batteryRestricted = restricted);
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     WakelockPlus.disable();
     _session.dispose();
     super.dispose();
@@ -122,10 +151,26 @@ class _StationScreenState extends State<StationScreen> {
         Text(widget.profile.stationHint, textAlign: TextAlign.center),
         const SizedBox(height: 8),
         Text(
-          'Keep this screen open. If you leave the app, listening may stop.',
+          _session.background
+              ? 'You can turn this screen off. Listening continues.'
+              : 'Keep this screen open. If you leave the app, listening may '
+                    'stop.',
           style: text.bodySmall,
           textAlign: TextAlign.center,
         ),
+        if (_batteryRestricted) ...[
+          const SizedBox(height: 24),
+          const Text(
+            'To save battery, this phone may stop Lullacast during the night. '
+            'To prevent that, find Lullacast in the list and turn battery '
+            'optimisation off.',
+            textAlign: TextAlign.center,
+          ),
+          const TextButton(
+            onPressed: Background.openBatterySettings,
+            child: Text('Open battery settings'),
+          ),
+        ],
       ],
     );
   }

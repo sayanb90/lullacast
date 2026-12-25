@@ -115,6 +115,11 @@ class CaregiverSession extends ChangeNotifier {
     _notify();
   }
 
+  /// How many pictures have been shown on this connection.
+  Future<int> get videoFrames async =>
+      (await _peer?.stat('video', 'inbound-rtp', 'framesDecoded'))?.toInt() ??
+      0;
+
   void switchCamera() => _peer?.send(const SwitchCamera());
 
   /// Throws if this phone's microphone is refused.

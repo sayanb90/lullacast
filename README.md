@@ -3,8 +3,8 @@
 A phone-to-phone monitor for babies and pets. One phone is the **Station**, beside the baby or pet. The others are
 **Caregivers**: they listen, watch and talk back. Sound and video go directly between the phones, never through a server.
 
-**State:** early test app. Both phones must be on the same Wi-Fi and the Station must stay on screen. Do not rely on it to watch
-over anyone.
+**State:** early test app. Both phones must be on the same Wi-Fi. An Android Station can turn its screen off; an iPhone Station must
+stay on screen. Do not rely on it to watch over anyone.
 
 | Path | What |
 |---|---|
@@ -29,3 +29,8 @@ Apple ID works for your own phone; the app then stops opening after 7 days and h
     (cd packages/core && dart test)
     (cd packages/profiles && dart test)
     (cd apps/mobile && flutter test)
+
+With an Android emulator or phone connected, this checks that the Station keeps listening with the screen off and the app swiped away.
+CI runs it on every pull request:
+
+    apps/mobile/tool/android_background_test.sh
