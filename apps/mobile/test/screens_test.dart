@@ -67,4 +67,49 @@ void main() {
     expect(find.textContaining('12% battery'), findsOneWidget);
     expect(find.textContaining('Plug it in'), findsOneWidget);
   });
+
+  testWidgets('an alarm says what went wrong and can be silenced', (
+    tester,
+  ) async {
+    var silenced = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: LinkBanner(
+            health: LinkHealth.lost,
+            ended: false,
+            full: false,
+            profile: petProfile,
+            reason: AlarmReason.microphone,
+            onSilence: () => silenced = true,
+          ),
+        ),
+      ),
+    );
+    expect(find.textContaining('microphone has stopped'), findsOneWidget);
+    await tester.tap(find.text('Silence'));
+    expect(silenced, isTrue);
+  });
+
+  testWidgets('says when the alarm could not be heard', (tester) async {
+    Future<void> advice({bool background = true, double? volume}) =>
+        tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: AlarmAdvice(
+                background: background,
+                volume: volume,
+                iPhone: false,
+              ),
+            ),
+          ),
+        );
+    await advice(volume: 0.8);
+    expect(find.textContaining('You can lock this phone'), findsOneWidget);
+    expect(find.textContaining('volume is low'), findsNothing);
+    await advice(volume: 0);
+    expect(find.textContaining('volume is low'), findsOneWidget);
+    await advice(background: false);
+    expect(find.textContaining('Keep this screen open'), findsOneWidget);
+  });
 }

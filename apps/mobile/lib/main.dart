@@ -26,9 +26,27 @@ class _LullacastAppState extends State<LullacastApp> {
   );
 }
 
-ThemeData themeFor(SubjectProfile profile) => ThemeData(
-  colorScheme: ColorScheme.fromSeed(
-    seedColor: Color(profile.seedColor),
-    brightness: profile.dark ? Brightness.dark : Brightness.light,
-  ),
-);
+ThemeData themeFor(SubjectProfile profile) {
+  final c = profile.colors;
+  return ThemeData(
+    colorScheme: ColorScheme.fromSeed(
+      // Only for the few roles that are not named below.
+      seedColor: Color(c.control),
+      brightness: profile.dark ? Brightness.dark : Brightness.light,
+      surface: Color(c.background),
+      onSurface: Color(c.text),
+      surfaceContainerHigh: Color(c.banner),
+      outline: Color(c.outline),
+      primary: Color(c.control),
+      onPrimary: Color(c.onControl),
+      secondaryContainer: Color(c.quiet),
+      onSecondaryContainer: Color(c.onQuiet),
+      tertiary: Color(c.talking),
+      onTertiary: Color(c.onTalking),
+      error: Color(c.alarm),
+      onError: Color(c.onAlarm),
+      errorContainer: Color(c.warning),
+      onErrorContainer: Color(c.onWarning),
+    ),
+  );
+}

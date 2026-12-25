@@ -7,7 +7,7 @@ import io.flutter.embedding.engine.FlutterEngineCache
 
 class MainActivity : FlutterActivity() {
     /**
-     * While the Station is listening, the app's engine outlives this screen.
+     * While this phone is monitoring, the app's engine outlives this screen.
      *
      * Overnight, Android may destroy the screen to save memory, or someone may swipe the app
      * away. By default that would end the monitoring too, while the notification still said
@@ -19,15 +19,15 @@ class MainActivity : FlutterActivity() {
             ?: FlutterEngine(context.applicationContext).also { cache.put(ENGINE, it) }
     }
 
-    override fun shouldDestroyEngineWithHost() = !StationService.isRunning
+    override fun shouldDestroyEngineWithHost() = !MonitorService.isRunning
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        StationServiceChannel.register(flutterEngine, this)
+        BackgroundChannel.register(flutterEngine, this)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
-        StationServiceChannel.forget(this)
+        BackgroundChannel.forget(this)
         if (shouldDestroyEngineWithHost()) FlutterEngineCache.getInstance().remove(ENGINE)
         super.cleanUpFlutterEngine(flutterEngine)
     }
