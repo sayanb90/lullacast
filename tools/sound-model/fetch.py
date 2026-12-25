@@ -7,15 +7,20 @@
 import csv
 import hashlib
 import sys
+import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FILES = HERE / "cache" / "files"
-MANIFESTS = [HERE / "manifest.csv", HERE / "models.csv"]
+MANIFESTS = [HERE / "models.csv", HERE / "manifest.csv"]
+# Some hosts refuse a client that opens many connections at once.
+_per_host = defaultdict(lambda: threading.Semaphore(4), {"groups.inf.ed.ac.uk": threading.Semaphore(1)})
 
 
 def path_for(url: str) -> Path:
@@ -29,6 +34,11 @@ def digest(path: Path) -> str:
 
 
 def download(url: str) -> Path:
+    with _per_host[urllib.parse.urlsplit(url).hostname]:
+        return _download(url)
+
+
+def _download(url: str) -> Path:
     target = path_for(url)
     if target.exists():
         return target
@@ -68,7 +78,7 @@ def main() -> int:
                 return url, expected, error
 
         actual = {}
-        with ThreadPoolExecutor(6) as pool:
+        with ThreadPoolExecutor(12) as pool:
             for i, (url, expected, got) in enumerate(pool.map(one, wanted.items()), 1):
                 if isinstance(got, Exception):
                     problems.append(str(got))

@@ -211,6 +211,7 @@ def main() -> int:
     known = list(dict.fromkeys(r["id"] for r in rows("models.csv")))
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--models", nargs="+", default=known, choices=known)
+    parser.add_argument("--sets", nargs="+", default=["clip", "long"], choices=["clip", "long"])
     parser.add_argument("--speed", action="store_true")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
@@ -220,7 +221,7 @@ def main() -> int:
     for n in args.models:
         (SCORES / n).mkdir(parents=True, exist_ok=True)
         (SCORES / n / "labels.json").write_text(json.dumps(make(n).labels))
-    every = rows("manifest.csv")
+    every = [r for r in rows("manifest.csv") if r["set"] in args.sets]
     clips = [r for r in every if r["set"] == "clip"]
     long = sorted((r for r in every if r["set"] == "long"), key=lambda r: -float(r["dur"]))
     batches = [[r] for r in long] + [clips[i : i + 20] for i in range(0, len(clips), 20)]
