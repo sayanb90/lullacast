@@ -1,0 +1,10 @@
+name: lullacast_profiles
+description: Who is being watched. Each profile supplies its own words, look and alert rules.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment:
+  sdk: ^3.14.0
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0
