@@ -35,7 +35,17 @@ shows() { # <application id> <text in one of its notifications>
     grep -F "$2" > /dev/null
 }
 
-mic() { "$adb" shell cmd appops set --uid "$1" RECORD_AUDIO "$2"; }
+mic() { # <application id> <ignore | foreground>
+  "$adb" shell cmd appops set --uid "$1" RECORD_AUDIO "$2"
+  sleep 2
+  describe_mic "$1"
+}
+
+describe_mic() { # What Android thinks is happening to this app's microphone.
+  "$adb" shell cmd appops get "$1" RECORD_AUDIO | sed 's/^/    appops: /' || true
+  "$adb" shell dumpsys audio | grep -i 'silenced' | tail -3 | sed 's/^/    audio: /' || true
+  "$adb" shell dumpsys media.audio_policy | grep -i 'silenced' | tail -3 | sed 's/^/    policy: /' || true
+}
 
 fail() {
   echo "FAILED: $1"
