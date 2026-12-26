@@ -11,6 +11,7 @@ stay on screen. An Android Caregiver can be locked; the same on an iPhone is unt
 | `apps/mobile` | The Flutter app |
 | `packages/core` | Pairing, signed messages, the same Wi-Fi link, and the rules for when a link counts as lost |
 | `packages/profiles` | What differs between a baby and a pet. A new audience is a new profile |
+| `packages/sounds` | Lullabies and calming sounds, made by our own code. Its README has the rights and the measured levels |
 | `tools/sound-model` | Which on-device model hears cries and whines, measured on real clips. Not part of the app |
 | `services/api` | The small server that introduces two phones away from home. Not deployed; the app does not use it yet |
 | `night-runs` | Logs of whole nights on real phones. `dart run tool/check_night_runs.dart` says whether they prove the Station works |
