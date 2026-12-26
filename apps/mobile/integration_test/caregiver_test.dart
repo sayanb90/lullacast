@@ -61,8 +61,10 @@ void main() {
           double.parse(await askOtherPhone('/heard'));
       await outside('expect-microphone-closed', seconds: 5);
       expect(await heardThere(), 0, reason: 'nobody has talked yet');
-      await session.talk(true);
+      final pressed = Stopwatch()..start();
+      await session.talk(true).timeout(const Duration(seconds: 10));
       expect(session.onAir, isTrue);
+      ok('talking after ${pressed.elapsedMilliseconds} ms');
       // Two apps cannot share this one microphone for long: Android silences
       // the Station, which would rightly alarm after some seconds.
       await outside('expect-microphone-open', seconds: 3);
