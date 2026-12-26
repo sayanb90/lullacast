@@ -10,6 +10,15 @@ import 'package:test/test.dart';
 import 'sweep_plan_test.dart' show OnNetwork;
 
 /// Uses 127.77.0.0/24, where every address reaches this computer.
+/// Waits for something that will happen, however busy the machine is, or if
+/// another program briefly held the Station's port.
+Future<void> eventually(bool Function() done) async {
+  final waited = Stopwatch()..start();
+  while (!done() && waited.elapsed < const Duration(seconds: 10)) {
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+  }
+}
+
 void main() {
   const old = '127.77.0.4';
   const moved = '127.77.0.9';
@@ -151,11 +160,11 @@ void main() {
     final heard = await eavesdropAt(old);
     final finder = finderFor(pairedWith(1));
     unawaited(finder.connect().then((_) {}, onError: (_) {}));
-    await Future<void>.delayed(const Duration(milliseconds: 300));
+    await eventually(() => heard.isNotEmpty);
     finder.stop();
     final other = finderFor(pairedWith(1));
     unawaited(other.connect().then((_) {}, onError: (_) {}));
-    await Future<void>.delayed(const Duration(milliseconds: 300));
+    await eventually(() => heard.length > 1);
     other.stop();
 
     final [first, second] = [for (final d in heard) d.data];
@@ -189,8 +198,8 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 200));
     expect(answers, isEmpty);
     ask(genuine.bytes);
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-    expect(answers, hasLength(1));
+    await eventually(() => answers.isNotEmpty);
+    expect(answers, hasLength(1), reason: 'listening: ${station.canBeFound}');
     expect(genuine.portFrom(answers.single.data), station.port);
     expect(answers.single.data.length, lessThan(genuine.bytes.length));
     expect(Probe(secret).portFrom(answers.single.data), isNull);
