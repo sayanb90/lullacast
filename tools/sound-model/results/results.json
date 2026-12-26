@@ -1,0 +1,3734 @@
+{
+ "baby": {
+  "yamnet": {
+   "choice": {
+    "group": "cry",
+    "hold_s": 1,
+    "within_s": 5,
+    "threshold": 0.3,
+    "caught": 0.21,
+    "alarms_per_hour": 0.0,
+    "everyday": 0.015,
+    "happy_baby": 0.095
+   },
+   "runners_up": [
+    {
+     "group": "cry+sob+wail",
+     "hold_s": 1,
+     "within_s": 3,
+     "threshold": 0.35,
+     "caught": 0.205,
+     "alarms_per_hour": 0.0,
+     "everyday": 0.015,
+     "happy_baby": 0.095
+    },
+    {
+     "group": "cry+sob",
+     "hold_s": 1,
+     "within_s": 3,
+     "threshold": 0.35,
+     "caught": 0.2,
+     "alarms_per_hour": 0.0,
+     "everyday": 0.015,
+     "happy_baby": 0.095
+    },
+    {
+     "group": "cry+sob",
+     "hold_s": 2,
+     "within_s": 8,
+     "threshold": 0.2,
+     "caught": 0.199,
+     "alarms_per_hour": 0.0,
+     "everyday": 0.015,
+     "happy_baby": 0.1
+    }
+   ],
+   "held_out": {
+    "catch": {
+     "baby_cry": {
+      "clips": 179,
+      "sources": 117,
+      "interval": [
+       0.411,
+       0.584
+      ],
+      "as recorded": 0.497,
+      "20 dB quieter": 0.324,
+      "room noise, 10 dB below": 0.324,
+      "room noise, equal": 0.196,
+      "across the room": 0.067
+     }
+    },
+    "everyday": {
+     "alarm": {
+      "clips": 20,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "baby_happy": {
+      "clips": 18,
+      "sources": 7,
+      "interval": [
+       0.0,
+       0.321
+      ],
+      "as recorded": 0.222,
+      "20 dB quieter": 0.278,
+      "room noise, 10 dB below": 0.222,
+      "room noise, equal": 0.167,
+      "across the room": 0.111
+     },
+     "child_speech": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "fan": {
+      "clips": 22,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "household": {
+      "clips": 77,
+      "sources": 67,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "laughter": {
+      "clips": 12,
+      "sources": 12,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "music": {
+      "clips": 33,
+      "sources": 33,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "night": {
+      "clips": 22,
+      "sources": 22,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "singing": {
+      "clips": 17,
+      "sources": 17,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "speech": {
+      "clips": 27,
+      "sources": 27,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "traffic": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     }
+    },
+    "other_subject": {
+     "cat_meow": {
+      "clips": 19,
+      "sources": 19,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "dog_bark": {
+      "clips": 47,
+      "sources": 39,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "dog_howl": {
+      "clips": 12,
+      "sources": 6,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "dog_whine": {
+      "clips": 13,
+      "sources": 11,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     }
+    },
+    "long": {
+     "fan_noise": {
+      "recordings": 6,
+      "hours": 4.5,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       0.82
+      ]
+     },
+     "home_room": {
+      "recordings": 5,
+      "hours": 0.27,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       13.634
+      ]
+     },
+     "lullaby": {
+      "recordings": 6,
+      "hours": 1.11,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       3.318
+      ]
+     },
+     "music": {
+      "recordings": 24,
+      "hours": 2.4,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.539
+      ]
+     },
+     "outdoors": {
+      "recordings": 11,
+      "hours": 2.4,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.538
+      ]
+     },
+     "speech": {
+      "recordings": 126,
+      "hours": 10.53,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       0.35
+      ]
+     },
+     "television": {
+      "recordings": 12,
+      "hours": 2.82,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.309
+      ]
+     },
+     "all": {
+      "recordings": 190,
+      "hours": 24.03,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       0.154
+      ]
+     }
+    },
+    "events": [],
+    "other_thresholds": [
+     {
+      "threshold": 0.02,
+      "caught": 0.642,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.048
+     },
+     {
+      "threshold": 0.03,
+      "caught": 0.642,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.048
+     },
+     {
+      "threshold": 0.04,
+      "caught": 0.594,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.045
+     },
+     {
+      "threshold": 0.05,
+      "caught": 0.544,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.041
+     },
+     {
+      "threshold": 0.06,
+      "caught": 0.503,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.038
+     },
+     {
+      "threshold": 0.07,
+      "caught": 0.503,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.038
+     },
+     {
+      "threshold": 0.08,
+      "caught": 0.503,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.038
+     },
+     {
+      "threshold": 0.09,
+      "caught": 0.448,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.031
+     },
+     {
+      "threshold": 0.1,
+      "caught": 0.448,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.031
+     },
+     {
+      "threshold": 0.15,
+      "caught": 0.358,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.017
+     },
+     {
+      "threshold": 0.2,
+      "caught": 0.308,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.014
+     },
+     {
+      "threshold": 0.25,
+      "caught": 0.308,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.014
+     },
+     {
+      "threshold": 0.3,
+      "caught": 0.282,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.013
+     },
+     {
+      "threshold": 0.35,
+      "caught": 0.26,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.009
+     },
+     {
+      "threshold": 0.4,
+      "caught": 0.26,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.009
+     },
+     {
+      "threshold": 0.45,
+      "caught": 0.219,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.008
+     },
+     {
+      "threshold": 0.5,
+      "caught": 0.219,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.008
+     },
+     {
+      "threshold": 0.55,
+      "caught": 0.193,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.004
+     },
+     {
+      "threshold": 0.6,
+      "caught": 0.163,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.65,
+      "caught": 0.163,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.7,
+      "caught": 0.137,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.75,
+      "caught": 0.099,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.8,
+      "caught": 0.099,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.85,
+      "caught": 0.073,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.9,
+      "caught": 0.025,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.95,
+      "caught": 0.002,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     }
+    ],
+    "cries_by_source": {
+     "other recordings": {
+      "clips": 18,
+      "sources": 9,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "as recorded": 1.0,
+      "20 dB quieter": 0.778,
+      "room noise, 10 dB below": 0.833,
+      "room noise, equal": 0.667,
+      "across the room": 0.389
+     },
+     "phones (donateacry)": {
+      "clips": 161,
+      "sources": 108,
+      "interval": [
+       0.357,
+       0.528
+      ],
+      "as recorded": 0.441,
+      "20 dB quieter": 0.273,
+      "room noise, 10 dB below": 0.267,
+      "room noise, equal": 0.143,
+      "across the room": 0.031
+     }
+    }
+   }
+  },
+  "ced-tiny": {
+   "choice": {
+    "group": "cry+sob",
+    "hold_s": 2,
+    "within_s": 5,
+    "threshold": 0.15,
+    "caught": 0.615,
+    "alarms_per_hour": 0.0,
+    "everyday": 0.015,
+    "happy_baby": 0.1
+   },
+   "runners_up": [
+    {
+     "group": "cry",
+     "hold_s": 3,
+     "within_s": 6,
+     "threshold": 0.08,
+     "caught": 0.609,
+     "alarms_per_hour": 0.0,
+     "everyday": 0.015,
+     "happy_baby": 0.1
+    },
+    {
+     "group": "cry+sob",
+     "hold_s": 0,
+     "within_s": 0,
+     "threshold": 0.25,
+     "caught": 0.609,
+     "alarms_per_hour": 0.065,
+     "everyday": 0.016,
+     "happy_baby": 0.095
+    },
+    {
+     "group": "cry+sob",
+     "hold_s": 1,
+     "within_s": 3,
+     "threshold": 0.25,
+     "caught": 0.609,
+     "alarms_per_hour": 0.065,
+     "everyday": 0.016,
+     "happy_baby": 0.095
+    }
+   ],
+   "held_out": {
+    "catch": {
+     "baby_cry": {
+      "clips": 179,
+      "sources": 117,
+      "interval": [
+       0.726,
+       0.847
+      ],
+      "as recorded": 0.788,
+      "20 dB quieter": 0.615,
+      "room noise, 10 dB below": 0.682,
+      "room noise, equal": 0.62,
+      "across the room": 0.413
+     }
+    },
+    "everyday": {
+     "alarm": {
+      "clips": 20,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "baby_happy": {
+      "clips": 18,
+      "sources": 7,
+      "interval": [
+       0.0,
+       0.348
+      ],
+      "as recorded": 0.278,
+      "20 dB quieter": 0.167,
+      "room noise, 10 dB below": 0.278,
+      "room noise, equal": 0.278,
+      "across the room": 0.0
+     },
+     "child_speech": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "fan": {
+      "clips": 22,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "household": {
+      "clips": 77,
+      "sources": 67,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "laughter": {
+      "clips": 12,
+      "sources": 12,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "music": {
+      "clips": 33,
+      "sources": 33,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "night": {
+      "clips": 22,
+      "sources": 22,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "singing": {
+      "clips": 17,
+      "sources": 17,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "speech": {
+      "clips": 27,
+      "sources": 27,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "traffic": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     }
+    },
+    "other_subject": {
+     "cat_meow": {
+      "clips": 19,
+      "sources": 19,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "dog_bark": {
+      "clips": 47,
+      "sources": 39,
+      "interval": [
+       0.0,
+       0.059
+      ],
+      "as recorded": 0.021,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "dog_howl": {
+      "clips": 12,
+      "sources": 6,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "dog_whine": {
+      "clips": 13,
+      "sources": 11,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     }
+    },
+    "long": {
+     "fan_noise": {
+      "recordings": 6,
+      "hours": 4.5,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       0.82
+      ]
+     },
+     "home_room": {
+      "recordings": 5,
+      "hours": 0.27,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       13.634
+      ]
+     },
+     "lullaby": {
+      "recordings": 6,
+      "hours": 1.11,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       3.318
+      ]
+     },
+     "music": {
+      "recordings": 24,
+      "hours": 2.4,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.539
+      ]
+     },
+     "outdoors": {
+      "recordings": 11,
+      "hours": 2.4,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.538
+      ]
+     },
+     "speech": {
+      "recordings": 126,
+      "hours": 10.53,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       0.35
+      ]
+     },
+     "television": {
+      "recordings": 12,
+      "hours": 2.82,
+      "alarms": 1,
+      "per_hour": 0.355,
+      "interval": [
+       0.009,
+       1.977
+      ]
+     },
+     "all": {
+      "recordings": 190,
+      "hours": 24.03,
+      "alarms": 1,
+      "per_hour": 0.042,
+      "interval": [
+       0.001,
+       0.232
+      ]
+     }
+    },
+    "events": [
+     {
+      "id": "TLS_Little_Old_Lady",
+      "label": "television",
+      "at_s": 1257,
+      "score": 0.33
+     }
+    ],
+    "other_thresholds": [
+     {
+      "threshold": 0.02,
+      "caught": 0.838,
+      "alarms_per_hour": 0.666,
+      "everyday": 0.043
+     },
+     {
+      "threshold": 0.03,
+      "caught": 0.812,
+      "alarms_per_hour": 0.541,
+      "everyday": 0.035
+     },
+     {
+      "threshold": 0.04,
+      "caught": 0.794,
+      "alarms_per_hour": 0.416,
+      "everyday": 0.029
+     },
+     {
+      "threshold": 0.05,
+      "caught": 0.773,
+      "alarms_per_hour": 0.333,
+      "everyday": 0.026
+     },
+     {
+      "threshold": 0.06,
+      "caught": 0.751,
+      "alarms_per_hour": 0.25,
+      "everyday": 0.024
+     },
+     {
+      "threshold": 0.07,
+      "caught": 0.734,
+      "alarms_per_hour": 0.208,
+      "everyday": 0.023
+     },
+     {
+      "threshold": 0.08,
+      "caught": 0.715,
+      "alarms_per_hour": 0.083,
+      "everyday": 0.019
+     },
+     {
+      "threshold": 0.09,
+      "caught": 0.699,
+      "alarms_per_hour": 0.083,
+      "everyday": 0.017
+     },
+     {
+      "threshold": 0.1,
+      "caught": 0.685,
+      "alarms_per_hour": 0.083,
+      "everyday": 0.016
+     },
+     {
+      "threshold": 0.15,
+      "caught": 0.623,
+      "alarms_per_hour": 0.042,
+      "everyday": 0.013
+     },
+     {
+      "threshold": 0.2,
+      "caught": 0.559,
+      "alarms_per_hour": 0.042,
+      "everyday": 0.011
+     },
+     {
+      "threshold": 0.25,
+      "caught": 0.478,
+      "alarms_per_hour": 0.042,
+      "everyday": 0.007
+     },
+     {
+      "threshold": 0.3,
+      "caught": 0.427,
+      "alarms_per_hour": 0.042,
+      "everyday": 0.003
+     },
+     {
+      "threshold": 0.35,
+      "caught": 0.351,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.002
+     },
+     {
+      "threshold": 0.4,
+      "caught": 0.307,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.45,
+      "caught": 0.254,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.5,
+      "caught": 0.194,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.55,
+      "caught": 0.15,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.6,
+      "caught": 0.109,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.65,
+      "caught": 0.07,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.7,
+      "caught": 0.048,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.75,
+      "caught": 0.027,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.8,
+      "caught": 0.011,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.85,
+      "caught": 0.002,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.9,
+      "caught": 0.0,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.95,
+      "caught": 0.0,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     }
+    ],
+    "cries_by_source": {
+     "other recordings": {
+      "clips": 18,
+      "sources": 9,
+      "interval": [
+       0.765,
+       1.0
+      ],
+      "as recorded": 0.889,
+      "20 dB quieter": 0.667,
+      "room noise, 10 dB below": 0.889,
+      "room noise, equal": 0.722,
+      "across the room": 0.444
+     },
+     "phones (donateacry)": {
+      "clips": 161,
+      "sources": 108,
+      "interval": [
+       0.709,
+       0.841
+      ],
+      "as recorded": 0.776,
+      "20 dB quieter": 0.609,
+      "room noise, 10 dB below": 0.658,
+      "room noise, equal": 0.609,
+      "across the room": 0.41
+     }
+    }
+   }
+  },
+  "ced-mini": {
+   "choice": {
+    "group": "cry",
+    "hold_s": 0,
+    "within_s": 0,
+    "threshold": 0.2,
+    "caught": 0.65,
+    "alarms_per_hour": 0.0,
+    "everyday": 0.019,
+    "happy_baby": 0.095
+   },
+   "runners_up": [
+    {
+     "group": "cry",
+     "hold_s": 1,
+     "within_s": 3,
+     "threshold": 0.2,
+     "caught": 0.65,
+     "alarms_per_hour": 0.0,
+     "everyday": 0.019,
+     "happy_baby": 0.095
+    },
+    {
+     "group": "cry",
+     "hold_s": 1,
+     "within_s": 5,
+     "threshold": 0.2,
+     "caught": 0.65,
+     "alarms_per_hour": 0.0,
+     "everyday": 0.019,
+     "happy_baby": 0.095
+    },
+    {
+     "group": "cry+sob",
+     "hold_s": 2,
+     "within_s": 8,
+     "threshold": 0.15,
+     "caught": 0.646,
+     "alarms_per_hour": 0.065,
+     "everyday": 0.016,
+     "happy_baby": 0.1
+    }
+   ],
+   "held_out": {
+    "catch": {
+     "baby_cry": {
+      "clips": 179,
+      "sources": 117,
+      "interval": [
+       0.747,
+       0.869
+      ],
+      "as recorded": 0.81,
+      "20 dB quieter": 0.575,
+      "room noise, 10 dB below": 0.76,
+      "room noise, equal": 0.715,
+      "across the room": 0.43
+     }
+    },
+    "everyday": {
+     "alarm": {
+      "clips": 20,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "baby_happy": {
+      "clips": 18,
+      "sources": 7,
+      "interval": [
+       0.0,
+       0.158
+      ],
+      "as recorded": 0.111,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.222,
+      "room noise, equal": 0.278,
+      "across the room": 0.0
+     },
+     "child_speech": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "fan": {
+      "clips": 22,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "household": {
+      "clips": 77,
+      "sources": 67,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "laughter": {
+      "clips": 12,
+      "sources": 12,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "music": {
+      "clips": 33,
+      "sources": 33,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "night": {
+      "clips": 22,
+      "sources": 22,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "singing": {
+      "clips": 17,
+      "sources": 17,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "speech": {
+      "clips": 27,
+      "sources": 27,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "traffic": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     }
+    },
+    "other_subject": {
+     "cat_meow": {
+      "clips": 19,
+      "sources": 19,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "dog_bark": {
+      "clips": 47,
+      "sources": 39,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "dog_howl": {
+      "clips": 12,
+      "sources": 6,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "dog_whine": {
+      "clips": 13,
+      "sources": 11,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     }
+    },
+    "long": {
+     "fan_noise": {
+      "recordings": 6,
+      "hours": 4.5,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       0.82
+      ]
+     },
+     "home_room": {
+      "recordings": 5,
+      "hours": 0.27,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       13.634
+      ]
+     },
+     "lullaby": {
+      "recordings": 6,
+      "hours": 1.11,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       3.318
+      ]
+     },
+     "music": {
+      "recordings": 24,
+      "hours": 2.4,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.539
+      ]
+     },
+     "outdoors": {
+      "recordings": 11,
+      "hours": 2.4,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.538
+      ]
+     },
+     "speech": {
+      "recordings": 126,
+      "hours": 10.53,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       0.35
+      ]
+     },
+     "television": {
+      "recordings": 12,
+      "hours": 2.82,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.309
+      ]
+     },
+     "all": {
+      "recordings": 190,
+      "hours": 24.03,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       0.154
+      ]
+     }
+    },
+    "events": [],
+    "other_thresholds": [
+     {
+      "threshold": 0.02,
+      "caught": 0.896,
+      "alarms_per_hour": 0.916,
+      "everyday": 0.046
+     },
+     {
+      "threshold": 0.03,
+      "caught": 0.874,
+      "alarms_per_hour": 0.499,
+      "everyday": 0.039
+     },
+     {
+      "threshold": 0.04,
+      "caught": 0.857,
+      "alarms_per_hour": 0.375,
+      "everyday": 0.034
+     },
+     {
+      "threshold": 0.05,
+      "caught": 0.836,
+      "alarms_per_hour": 0.375,
+      "everyday": 0.029
+     },
+     {
+      "threshold": 0.06,
+      "caught": 0.828,
+      "alarms_per_hour": 0.25,
+      "everyday": 0.024
+     },
+     {
+      "threshold": 0.07,
+      "caught": 0.82,
+      "alarms_per_hour": 0.166,
+      "everyday": 0.022
+     },
+     {
+      "threshold": 0.08,
+      "caught": 0.811,
+      "alarms_per_hour": 0.125,
+      "everyday": 0.021
+     },
+     {
+      "threshold": 0.09,
+      "caught": 0.801,
+      "alarms_per_hour": 0.083,
+      "everyday": 0.019
+     },
+     {
+      "threshold": 0.1,
+      "caught": 0.781,
+      "alarms_per_hour": 0.083,
+      "everyday": 0.018
+     },
+     {
+      "threshold": 0.15,
+      "caught": 0.723,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.011
+     },
+     {
+      "threshold": 0.2,
+      "caught": 0.658,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.008
+     },
+     {
+      "threshold": 0.25,
+      "caught": 0.616,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.004
+     },
+     {
+      "threshold": 0.3,
+      "caught": 0.571,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.003
+     },
+     {
+      "threshold": 0.35,
+      "caught": 0.504,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.4,
+      "caught": 0.442,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.45,
+      "caught": 0.368,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.5,
+      "caught": 0.306,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.55,
+      "caught": 0.235,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.6,
+      "caught": 0.168,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.65,
+      "caught": 0.111,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.7,
+      "caught": 0.06,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.75,
+      "caught": 0.027,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.8,
+      "caught": 0.006,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.85,
+      "caught": 0.0,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.9,
+      "caught": 0.0,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.95,
+      "caught": 0.0,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     }
+    ],
+    "cries_by_source": {
+     "other recordings": {
+      "clips": 18,
+      "sources": 9,
+      "interval": [
+       0.857,
+       1.0
+      ],
+      "as recorded": 0.944,
+      "20 dB quieter": 0.611,
+      "room noise, 10 dB below": 0.889,
+      "room noise, equal": 0.833,
+      "across the room": 0.389
+     },
+     "phones (donateacry)": {
+      "clips": 161,
+      "sources": 108,
+      "interval": [
+       0.726,
+       0.859
+      ],
+      "as recorded": 0.795,
+      "20 dB quieter": 0.571,
+      "room noise, 10 dB below": 0.745,
+      "room noise, equal": 0.702,
+      "across the room": 0.435
+     }
+    }
+   }
+  }
+ },
+ "pet": {
+  "yamnet": {
+   "choice": {
+    "group": "voices",
+    "hold_s": 1,
+    "within_s": 3,
+    "threshold": 0.06,
+    "caught": 0.566,
+    "alarms_per_hour": 0.0,
+    "everyday": 0.02,
+    "happy_baby": 0.086
+   },
+   "runners_up": [
+    {
+     "group": "voices",
+     "hold_s": 1,
+     "within_s": 5,
+     "threshold": 0.09,
+     "caught": 0.548,
+     "alarms_per_hour": 0.0,
+     "everyday": 0.012,
+     "happy_baby": 0.052
+    },
+    {
+     "group": "voices+dog+cat",
+     "hold_s": 1,
+     "within_s": 3,
+     "threshold": 0.15,
+     "caught": 0.505,
+     "alarms_per_hour": 0.0,
+     "everyday": 0.019,
+     "happy_baby": 0.067
+    },
+    {
+     "group": "voices+dog+cat",
+     "hold_s": 1,
+     "within_s": 5,
+     "threshold": 0.2,
+     "caught": 0.489,
+     "alarms_per_hour": 0.065,
+     "everyday": 0.017,
+     "happy_baby": 0.062
+    }
+   ],
+   "held_out": {
+    "catch": {
+     "cat_meow": {
+      "clips": 19,
+      "sources": 19,
+      "interval": [
+       0.368,
+       0.789
+      ],
+      "as recorded": 0.579,
+      "20 dB quieter": 0.632,
+      "room noise, 10 dB below": 0.526,
+      "room noise, equal": 0.474,
+      "across the room": 0.421
+     },
+     "dog_bark": {
+      "clips": 47,
+      "sources": 39,
+      "interval": [
+       0.766,
+       0.958
+      ],
+      "as recorded": 0.872,
+      "20 dB quieter": 0.83,
+      "room noise, 10 dB below": 0.809,
+      "room noise, equal": 0.723,
+      "across the room": 0.809
+     },
+     "dog_howl": {
+      "clips": 12,
+      "sources": 6,
+      "interval": [
+       0.571,
+       1.0
+      ],
+      "as recorded": 0.833,
+      "20 dB quieter": 0.833,
+      "room noise, 10 dB below": 0.583,
+      "room noise, equal": 0.5,
+      "across the room": 0.5
+     },
+     "dog_whine": {
+      "clips": 13,
+      "sources": 11,
+      "interval": [
+       0.684,
+       1.0
+      ],
+      "as recorded": 0.846,
+      "20 dB quieter": 0.846,
+      "room noise, 10 dB below": 0.846,
+      "room noise, equal": 0.538,
+      "across the room": 0.692
+     }
+    },
+    "everyday": {
+     "alarm": {
+      "clips": 20,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.15
+      ],
+      "as recorded": 0.05,
+      "20 dB quieter": 0.05,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.05
+     },
+     "baby_happy": {
+      "clips": 18,
+      "sources": 7,
+      "interval": [
+       0.0,
+       0.107
+      ],
+      "as recorded": 0.056,
+      "20 dB quieter": 0.167,
+      "room noise, 10 dB below": 0.056,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "child_speech": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "fan": {
+      "clips": 22,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "household": {
+      "clips": 77,
+      "sources": 67,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "laughter": {
+      "clips": 12,
+      "sources": 12,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.083
+     },
+     "music": {
+      "clips": 33,
+      "sources": 33,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "night": {
+      "clips": 22,
+      "sources": 22,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "singing": {
+      "clips": 17,
+      "sources": 17,
+      "interval": [
+       0.0,
+       0.176
+      ],
+      "as recorded": 0.059,
+      "20 dB quieter": 0.059,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "speech": {
+      "clips": 27,
+      "sources": 27,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "traffic": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     }
+    },
+    "other_subject": {
+     "baby_cry": {
+      "clips": 179,
+      "sources": 117,
+      "interval": [
+       0.217,
+       0.366
+      ],
+      "as recorded": 0.291,
+      "20 dB quieter": 0.402,
+      "room noise, 10 dB below": 0.33,
+      "room noise, equal": 0.251,
+      "across the room": 0.531
+     }
+    },
+    "long": {
+     "fan_noise": {
+      "recordings": 6,
+      "hours": 4.5,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       0.82
+      ]
+     },
+     "home_room": {
+      "recordings": 5,
+      "hours": 0.27,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       13.634
+      ]
+     },
+     "lullaby": {
+      "recordings": 6,
+      "hours": 1.11,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       3.318
+      ]
+     },
+     "music": {
+      "recordings": 24,
+      "hours": 2.4,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.539
+      ]
+     },
+     "outdoors": {
+      "recordings": 11,
+      "hours": 2.4,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.538
+      ]
+     },
+     "speech": {
+      "recordings": 126,
+      "hours": 10.53,
+      "alarms": 2,
+      "per_hour": 0.19,
+      "interval": [
+       0.023,
+       0.686
+      ]
+     },
+     "television": {
+      "recordings": 12,
+      "hours": 2.82,
+      "alarms": 1,
+      "per_hour": 0.355,
+      "interval": [
+       0.009,
+       1.977
+      ]
+     },
+     "all": {
+      "recordings": 190,
+      "hours": 24.03,
+      "alarms": 3,
+      "per_hour": 0.125,
+      "interval": [
+       0.026,
+       0.365
+      ]
+     }
+    },
+    "events": [
+     {
+      "id": "inthenursery_1210_librivox-5",
+      "label": "speech",
+      "at_s": 73,
+      "score": 0.2
+     },
+     {
+      "id": "inthenursery_1210_librivox-110",
+      "label": "speech",
+      "at_s": 182,
+      "score": 0.11
+     },
+     {
+      "id": "Cavalcade_Of_Stars",
+      "label": "television",
+      "at_s": 470,
+      "score": 0.08
+     }
+    ],
+    "other_thresholds": [
+     {
+      "threshold": 0.02,
+      "caught": 0.786,
+      "alarms_per_hour": 0.499,
+      "everyday": 0.036
+     },
+     {
+      "threshold": 0.03,
+      "caught": 0.786,
+      "alarms_per_hour": 0.499,
+      "everyday": 0.036
+     },
+     {
+      "threshold": 0.04,
+      "caught": 0.741,
+      "alarms_per_hour": 0.291,
+      "everyday": 0.022
+     },
+     {
+      "threshold": 0.05,
+      "caught": 0.705,
+      "alarms_per_hour": 0.166,
+      "everyday": 0.014
+     },
+     {
+      "threshold": 0.06,
+      "caught": 0.685,
+      "alarms_per_hour": 0.125,
+      "everyday": 0.008
+     },
+     {
+      "threshold": 0.07,
+      "caught": 0.685,
+      "alarms_per_hour": 0.125,
+      "everyday": 0.008
+     },
+     {
+      "threshold": 0.08,
+      "caught": 0.685,
+      "alarms_per_hour": 0.125,
+      "everyday": 0.008
+     },
+     {
+      "threshold": 0.09,
+      "caught": 0.629,
+      "alarms_per_hour": 0.083,
+      "everyday": 0.004
+     },
+     {
+      "threshold": 0.1,
+      "caught": 0.629,
+      "alarms_per_hour": 0.083,
+      "everyday": 0.004
+     },
+     {
+      "threshold": 0.15,
+      "caught": 0.475,
+      "alarms_per_hour": 0.042,
+      "everyday": 0.002
+     },
+     {
+      "threshold": 0.2,
+      "caught": 0.425,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.25,
+      "caught": 0.425,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.3,
+      "caught": 0.37,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.35,
+      "caught": 0.305,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.4,
+      "caught": 0.305,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.45,
+      "caught": 0.256,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.5,
+      "caught": 0.256,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.55,
+      "caught": 0.197,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.6,
+      "caught": 0.149,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.65,
+      "caught": 0.149,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.7,
+      "caught": 0.102,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.75,
+      "caught": 0.07,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.8,
+      "caught": 0.07,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.85,
+      "caught": 0.035,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.9,
+      "caught": 0.001,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.95,
+      "caught": 0.0,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     }
+    ]
+   }
+  },
+  "ced-tiny": {
+   "choice": {
+    "group": "voices+dog+cat",
+    "hold_s": 2,
+    "within_s": 8,
+    "threshold": 0.3,
+    "caught": 0.74,
+    "alarms_per_hour": 0.065,
+    "everyday": 0.019,
+    "happy_baby": 0.062
+   },
+   "runners_up": [
+    {
+     "group": "voices+dog+cat",
+     "hold_s": 2,
+     "within_s": 5,
+     "threshold": 0.3,
+     "caught": 0.736,
+     "alarms_per_hour": 0.065,
+     "everyday": 0.019,
+     "happy_baby": 0.062
+    },
+    {
+     "group": "voices+dog+cat",
+     "hold_s": 3,
+     "within_s": 6,
+     "threshold": 0.2,
+     "caught": 0.702,
+     "alarms_per_hour": 0.0,
+     "everyday": 0.018,
+     "happy_baby": 0.043
+    },
+    {
+     "group": "voices",
+     "hold_s": 3,
+     "within_s": 10,
+     "threshold": 0.09,
+     "caught": 0.694,
+     "alarms_per_hour": 0.065,
+     "everyday": 0.019,
+     "happy_baby": 0.052
+    }
+   ],
+   "held_out": {
+    "catch": {
+     "cat_meow": {
+      "clips": 19,
+      "sources": 19,
+      "interval": [
+       0.684,
+       1.0
+      ],
+      "as recorded": 0.842,
+      "20 dB quieter": 0.737,
+      "room noise, 10 dB below": 0.789,
+      "room noise, equal": 0.789,
+      "across the room": 0.789
+     },
+     "dog_bark": {
+      "clips": 47,
+      "sources": 39,
+      "interval": [
+       0.891,
+       1.0
+      ],
+      "as recorded": 0.957,
+      "20 dB quieter": 0.872,
+      "room noise, 10 dB below": 0.915,
+      "room noise, equal": 0.702,
+      "across the room": 0.574
+     },
+     "dog_howl": {
+      "clips": 12,
+      "sources": 6,
+      "interval": [
+       0.5,
+       0.929
+      ],
+      "as recorded": 0.75,
+      "20 dB quieter": 0.5,
+      "room noise, 10 dB below": 0.667,
+      "room noise, equal": 0.417,
+      "across the room": 0.5
+     },
+     "dog_whine": {
+      "clips": 13,
+      "sources": 11,
+      "interval": [
+       0.727,
+       1.0
+      ],
+      "as recorded": 0.923,
+      "20 dB quieter": 0.692,
+      "room noise, 10 dB below": 0.923,
+      "room noise, equal": 0.769,
+      "across the room": 0.769
+     }
+    },
+    "everyday": {
+     "alarm": {
+      "clips": 20,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "baby_happy": {
+      "clips": 18,
+      "sources": 7,
+      "interval": [
+       0.0,
+       0.158
+      ],
+      "as recorded": 0.056,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.111,
+      "room noise, equal": 0.111,
+      "across the room": 0.111
+     },
+     "child_speech": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "fan": {
+      "clips": 22,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "household": {
+      "clips": 77,
+      "sources": 67,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "laughter": {
+      "clips": 12,
+      "sources": 12,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "music": {
+      "clips": 33,
+      "sources": 33,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "night": {
+      "clips": 22,
+      "sources": 22,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "singing": {
+      "clips": 17,
+      "sources": 17,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.059,
+      "across the room": 0.0
+     },
+     "speech": {
+      "clips": 27,
+      "sources": 27,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "traffic": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     }
+    },
+    "other_subject": {
+     "baby_cry": {
+      "clips": 179,
+      "sources": 117,
+      "interval": [
+       0.056,
+       0.138
+      ],
+      "as recorded": 0.095,
+      "20 dB quieter": 0.084,
+      "room noise, 10 dB below": 0.095,
+      "room noise, equal": 0.112,
+      "across the room": 0.246
+     }
+    },
+    "long": {
+     "fan_noise": {
+      "recordings": 6,
+      "hours": 4.5,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       0.82
+      ]
+     },
+     "home_room": {
+      "recordings": 5,
+      "hours": 0.27,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       13.634
+      ]
+     },
+     "lullaby": {
+      "recordings": 6,
+      "hours": 1.11,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       3.318
+      ]
+     },
+     "music": {
+      "recordings": 24,
+      "hours": 2.4,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.539
+      ]
+     },
+     "outdoors": {
+      "recordings": 11,
+      "hours": 2.4,
+      "alarms": 1,
+      "per_hour": 0.417,
+      "interval": [
+       0.011,
+       2.323
+      ]
+     },
+     "speech": {
+      "recordings": 126,
+      "hours": 10.53,
+      "alarms": 4,
+      "per_hour": 0.38,
+      "interval": [
+       0.103,
+       0.972
+      ]
+     },
+     "television": {
+      "recordings": 12,
+      "hours": 2.82,
+      "alarms": 5,
+      "per_hour": 1.774,
+      "interval": [
+       0.576,
+       4.14
+      ]
+     },
+     "all": {
+      "recordings": 190,
+      "hours": 24.03,
+      "alarms": 10,
+      "per_hour": 0.416,
+      "interval": [
+       0.2,
+       0.765
+      ]
+     }
+    },
+    "events": [
+     {
+      "id": "aporee_61465_70804",
+      "label": "outdoors",
+      "at_s": 468,
+      "score": 0.39
+     },
+     {
+      "id": "inthenursery_1210_librivox-5",
+      "label": "speech",
+      "at_s": 41,
+      "score": 0.59
+     },
+     {
+      "id": "ami-IS1009b",
+      "label": "speech",
+      "at_s": 11,
+      "score": 0.39
+     },
+     {
+      "id": "ami-IS1009b",
+      "label": "speech",
+      "at_s": 2030,
+      "score": 0.31
+     },
+     {
+      "id": "demand-PCAFETER",
+      "label": "speech",
+      "at_s": 216,
+      "score": 0.32
+     },
+     {
+      "id": "You_Bet_Your_Life_Groucho",
+      "label": "television",
+      "at_s": 1129,
+      "score": 0.3
+     },
+     {
+      "id": "Cavalcade_Of_Stars",
+      "label": "television",
+      "at_s": 206,
+      "score": 0.31
+     },
+     {
+      "id": "Andy_Griffith_A_Wife_For_Andy",
+      "label": "television",
+      "at_s": 29,
+      "score": 0.54
+     },
+     {
+      "id": "Andy_Griffith_A_Wife_For_Andy",
+      "label": "television",
+      "at_s": 487,
+      "score": 0.45
+     },
+     {
+      "id": "Andy_Griffith_A_Wife_For_Andy",
+      "label": "television",
+      "at_s": 554,
+      "score": 0.37
+     }
+    ],
+    "other_thresholds": [
+     {
+      "threshold": 0.02,
+      "caught": 0.967,
+      "alarms_per_hour": 8.615,
+      "everyday": 0.132
+     },
+     {
+      "threshold": 0.03,
+      "caught": 0.953,
+      "alarms_per_hour": 6.992,
+      "everyday": 0.094
+     },
+     {
+      "threshold": 0.04,
+      "caught": 0.946,
+      "alarms_per_hour": 6.076,
+      "everyday": 0.079
+     },
+     {
+      "threshold": 0.05,
+      "caught": 0.945,
+      "alarms_per_hour": 5.202,
+      "everyday": 0.069
+     },
+     {
+      "threshold": 0.06,
+      "caught": 0.945,
+      "alarms_per_hour": 4.453,
+      "everyday": 0.053
+     },
+     {
+      "threshold": 0.07,
+      "caught": 0.941,
+      "alarms_per_hour": 3.787,
+      "everyday": 0.046
+     },
+     {
+      "threshold": 0.08,
+      "caught": 0.921,
+      "alarms_per_hour": 3.454,
+      "everyday": 0.042
+     },
+     {
+      "threshold": 0.09,
+      "caught": 0.92,
+      "alarms_per_hour": 3.038,
+      "everyday": 0.039
+     },
+     {
+      "threshold": 0.1,
+      "caught": 0.918,
+      "alarms_per_hour": 2.414,
+      "everyday": 0.036
+     },
+     {
+      "threshold": 0.15,
+      "caught": 0.876,
+      "alarms_per_hour": 1.457,
+      "everyday": 0.024
+     },
+     {
+      "threshold": 0.2,
+      "caught": 0.839,
+      "alarms_per_hour": 1.082,
+      "everyday": 0.016
+     },
+     {
+      "threshold": 0.25,
+      "caught": 0.788,
+      "alarms_per_hour": 0.708,
+      "everyday": 0.011
+     },
+     {
+      "threshold": 0.3,
+      "caught": 0.744,
+      "alarms_per_hour": 0.416,
+      "everyday": 0.006
+     },
+     {
+      "threshold": 0.35,
+      "caught": 0.689,
+      "alarms_per_hour": 0.25,
+      "everyday": 0.004
+     },
+     {
+      "threshold": 0.4,
+      "caught": 0.641,
+      "alarms_per_hour": 0.166,
+      "everyday": 0.004
+     },
+     {
+      "threshold": 0.45,
+      "caught": 0.588,
+      "alarms_per_hour": 0.166,
+      "everyday": 0.002
+     },
+     {
+      "threshold": 0.5,
+      "caught": 0.535,
+      "alarms_per_hour": 0.125,
+      "everyday": 0.002
+     },
+     {
+      "threshold": 0.55,
+      "caught": 0.472,
+      "alarms_per_hour": 0.083,
+      "everyday": 0.002
+     },
+     {
+      "threshold": 0.6,
+      "caught": 0.405,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.002
+     },
+     {
+      "threshold": 0.65,
+      "caught": 0.33,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.7,
+      "caught": 0.268,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.75,
+      "caught": 0.194,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.8,
+      "caught": 0.101,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.85,
+      "caught": 0.041,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.9,
+      "caught": 0.004,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.95,
+      "caught": 0.0,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     }
+    ]
+   }
+  },
+  "ced-tiny, raised threshold": {
+   "choice": {
+    "group": "voices+dog+cat",
+    "hold_s": 2,
+    "within_s": 8,
+    "threshold": 0.4
+   },
+   "held_out": {
+    "catch": {
+     "cat_meow": {
+      "clips": 19,
+      "sources": 19,
+      "interval": [
+       0.684,
+       1.0
+      ],
+      "as recorded": 0.842,
+      "20 dB quieter": 0.579,
+      "room noise, 10 dB below": 0.789,
+      "room noise, equal": 0.737,
+      "across the room": 0.684
+     },
+     "dog_bark": {
+      "clips": 47,
+      "sources": 39,
+      "interval": [
+       0.857,
+       1.0
+      ],
+      "as recorded": 0.936,
+      "20 dB quieter": 0.723,
+      "room noise, 10 dB below": 0.766,
+      "room noise, equal": 0.511,
+      "across the room": 0.298
+     },
+     "dog_howl": {
+      "clips": 12,
+      "sources": 6,
+      "interval": [
+       0.5,
+       0.8
+      ],
+      "as recorded": 0.667,
+      "20 dB quieter": 0.417,
+      "room noise, 10 dB below": 0.5,
+      "room noise, equal": 0.333,
+      "across the room": 0.417
+     },
+     "dog_whine": {
+      "clips": 13,
+      "sources": 11,
+      "interval": [
+       0.615,
+       1.0
+      ],
+      "as recorded": 0.846,
+      "20 dB quieter": 0.615,
+      "room noise, 10 dB below": 0.846,
+      "room noise, equal": 0.615,
+      "across the room": 0.692
+     }
+    },
+    "everyday": {
+     "alarm": {
+      "clips": 20,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "baby_happy": {
+      "clips": 18,
+      "sources": 7,
+      "interval": [
+       0.0,
+       0.158
+      ],
+      "as recorded": 0.056,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.056,
+      "room noise, equal": 0.056,
+      "across the room": 0.056
+     },
+     "child_speech": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "fan": {
+      "clips": 22,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "household": {
+      "clips": 77,
+      "sources": 67,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "laughter": {
+      "clips": 12,
+      "sources": 12,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "music": {
+      "clips": 33,
+      "sources": 33,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "night": {
+      "clips": 22,
+      "sources": 22,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "singing": {
+      "clips": 17,
+      "sources": 17,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.059,
+      "across the room": 0.0
+     },
+     "speech": {
+      "clips": 27,
+      "sources": 27,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "traffic": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     }
+    },
+    "other_subject": {
+     "baby_cry": {
+      "clips": 179,
+      "sources": 117,
+      "interval": [
+       0.012,
+       0.071
+      ],
+      "as recorded": 0.039,
+      "20 dB quieter": 0.05,
+      "room noise, 10 dB below": 0.067,
+      "room noise, equal": 0.067,
+      "across the room": 0.145
+     }
+    },
+    "long": {
+     "fan_noise": {
+      "recordings": 6,
+      "hours": 4.5,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       0.82
+      ]
+     },
+     "home_room": {
+      "recordings": 5,
+      "hours": 0.27,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       13.634
+      ]
+     },
+     "lullaby": {
+      "recordings": 6,
+      "hours": 1.11,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       3.318
+      ]
+     },
+     "music": {
+      "recordings": 24,
+      "hours": 2.4,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.539
+      ]
+     },
+     "outdoors": {
+      "recordings": 11,
+      "hours": 2.4,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.538
+      ]
+     },
+     "speech": {
+      "recordings": 126,
+      "hours": 10.53,
+      "alarms": 2,
+      "per_hour": 0.19,
+      "interval": [
+       0.023,
+       0.686
+      ]
+     },
+     "television": {
+      "recordings": 12,
+      "hours": 2.82,
+      "alarms": 2,
+      "per_hour": 0.71,
+      "interval": [
+       0.086,
+       2.563
+      ]
+     },
+     "all": {
+      "recordings": 190,
+      "hours": 24.03,
+      "alarms": 4,
+      "per_hour": 0.166,
+      "interval": [
+       0.045,
+       0.426
+      ]
+     }
+    },
+    "events": [
+     {
+      "id": "inthenursery_1210_librivox-5",
+      "label": "speech",
+      "at_s": 41,
+      "score": 0.59
+     },
+     {
+      "id": "ami-IS1009b",
+      "label": "speech",
+      "at_s": 33,
+      "score": 0.47
+     },
+     {
+      "id": "Andy_Griffith_A_Wife_For_Andy",
+      "label": "television",
+      "at_s": 29,
+      "score": 0.54
+     },
+     {
+      "id": "Andy_Griffith_A_Wife_For_Andy",
+      "label": "television",
+      "at_s": 496,
+      "score": 0.59
+     }
+    ],
+    "other_thresholds": [
+     {
+      "threshold": 0.02,
+      "caught": 0.967,
+      "alarms_per_hour": 8.615,
+      "everyday": 0.132
+     },
+     {
+      "threshold": 0.03,
+      "caught": 0.953,
+      "alarms_per_hour": 6.992,
+      "everyday": 0.094
+     },
+     {
+      "threshold": 0.04,
+      "caught": 0.946,
+      "alarms_per_hour": 6.076,
+      "everyday": 0.079
+     },
+     {
+      "threshold": 0.05,
+      "caught": 0.945,
+      "alarms_per_hour": 5.202,
+      "everyday": 0.069
+     },
+     {
+      "threshold": 0.06,
+      "caught": 0.945,
+      "alarms_per_hour": 4.453,
+      "everyday": 0.053
+     },
+     {
+      "threshold": 0.07,
+      "caught": 0.941,
+      "alarms_per_hour": 3.787,
+      "everyday": 0.046
+     },
+     {
+      "threshold": 0.08,
+      "caught": 0.921,
+      "alarms_per_hour": 3.454,
+      "everyday": 0.042
+     },
+     {
+      "threshold": 0.09,
+      "caught": 0.92,
+      "alarms_per_hour": 3.038,
+      "everyday": 0.039
+     },
+     {
+      "threshold": 0.1,
+      "caught": 0.918,
+      "alarms_per_hour": 2.414,
+      "everyday": 0.036
+     },
+     {
+      "threshold": 0.15,
+      "caught": 0.876,
+      "alarms_per_hour": 1.457,
+      "everyday": 0.024
+     },
+     {
+      "threshold": 0.2,
+      "caught": 0.839,
+      "alarms_per_hour": 1.082,
+      "everyday": 0.016
+     },
+     {
+      "threshold": 0.25,
+      "caught": 0.788,
+      "alarms_per_hour": 0.708,
+      "everyday": 0.011
+     },
+     {
+      "threshold": 0.3,
+      "caught": 0.744,
+      "alarms_per_hour": 0.416,
+      "everyday": 0.006
+     },
+     {
+      "threshold": 0.35,
+      "caught": 0.689,
+      "alarms_per_hour": 0.25,
+      "everyday": 0.004
+     },
+     {
+      "threshold": 0.4,
+      "caught": 0.641,
+      "alarms_per_hour": 0.166,
+      "everyday": 0.004
+     },
+     {
+      "threshold": 0.45,
+      "caught": 0.588,
+      "alarms_per_hour": 0.166,
+      "everyday": 0.002
+     },
+     {
+      "threshold": 0.5,
+      "caught": 0.535,
+      "alarms_per_hour": 0.125,
+      "everyday": 0.002
+     },
+     {
+      "threshold": 0.55,
+      "caught": 0.472,
+      "alarms_per_hour": 0.083,
+      "everyday": 0.002
+     },
+     {
+      "threshold": 0.6,
+      "caught": 0.405,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.002
+     },
+     {
+      "threshold": 0.65,
+      "caught": 0.33,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.7,
+      "caught": 0.268,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.75,
+      "caught": 0.194,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.8,
+      "caught": 0.101,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.85,
+      "caught": 0.041,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.9,
+      "caught": 0.004,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.95,
+      "caught": 0.0,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     }
+    ]
+   }
+  },
+  "ced-mini": {
+   "choice": {
+    "group": "voices+dog+cat",
+    "hold_s": 2,
+    "within_s": 5,
+    "threshold": 0.3,
+    "caught": 0.701,
+    "alarms_per_hour": 0.065,
+    "everyday": 0.019,
+    "happy_baby": 0.052
+   },
+   "runners_up": [
+    {
+     "group": "voices+dog+cat",
+     "hold_s": 2,
+     "within_s": 8,
+     "threshold": 0.3,
+     "caught": 0.701,
+     "alarms_per_hour": 0.065,
+     "everyday": 0.019,
+     "happy_baby": 0.052
+    },
+    {
+     "group": "voices+dog+cat",
+     "hold_s": 3,
+     "within_s": 10,
+     "threshold": 0.2,
+     "caught": 0.65,
+     "alarms_per_hour": 0.065,
+     "everyday": 0.017,
+     "happy_baby": 0.057
+    },
+    {
+     "group": "voices+dog+cat",
+     "hold_s": 3,
+     "within_s": 6,
+     "threshold": 0.2,
+     "caught": 0.63,
+     "alarms_per_hour": 0.065,
+     "everyday": 0.014,
+     "happy_baby": 0.043
+    }
+   ],
+   "held_out": {
+    "catch": {
+     "cat_meow": {
+      "clips": 19,
+      "sources": 19,
+      "interval": [
+       0.579,
+       0.947
+      ],
+      "as recorded": 0.789,
+      "20 dB quieter": 0.684,
+      "room noise, 10 dB below": 0.842,
+      "room noise, equal": 0.842,
+      "across the room": 0.737
+     },
+     "dog_bark": {
+      "clips": 47,
+      "sources": 39,
+      "interval": [
+       0.857,
+       1.0
+      ],
+      "as recorded": 0.936,
+      "20 dB quieter": 0.851,
+      "room noise, 10 dB below": 0.894,
+      "room noise, equal": 0.83,
+      "across the room": 0.766
+     },
+     "dog_howl": {
+      "clips": 12,
+      "sources": 6,
+      "interval": [
+       0.4,
+       1.0
+      ],
+      "as recorded": 0.75,
+      "20 dB quieter": 0.5,
+      "room noise, 10 dB below": 0.833,
+      "room noise, equal": 0.583,
+      "across the room": 0.5
+     },
+     "dog_whine": {
+      "clips": 13,
+      "sources": 11,
+      "interval": [
+       0.615,
+       1.0
+      ],
+      "as recorded": 0.846,
+      "20 dB quieter": 0.692,
+      "room noise, 10 dB below": 0.846,
+      "room noise, equal": 0.615,
+      "across the room": 0.846
+     }
+    },
+    "everyday": {
+     "alarm": {
+      "clips": 20,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "baby_happy": {
+      "clips": 18,
+      "sources": 7,
+      "interval": [
+       0.0,
+       0.158
+      ],
+      "as recorded": 0.056,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.167,
+      "room noise, equal": 0.111,
+      "across the room": 0.0
+     },
+     "child_speech": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.188
+      ],
+      "as recorded": 0.062,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.062,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "fan": {
+      "clips": 22,
+      "sources": 20,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "household": {
+      "clips": 77,
+      "sources": 67,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.013,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "laughter": {
+      "clips": 12,
+      "sources": 12,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "music": {
+      "clips": 33,
+      "sources": 33,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "night": {
+      "clips": 22,
+      "sources": 22,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "singing": {
+      "clips": 17,
+      "sources": 17,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     },
+     "speech": {
+      "clips": 27,
+      "sources": 27,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.037
+     },
+     "traffic": {
+      "clips": 16,
+      "sources": 16,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "as recorded": 0.0,
+      "20 dB quieter": 0.0,
+      "room noise, 10 dB below": 0.0,
+      "room noise, equal": 0.0,
+      "across the room": 0.0
+     }
+    },
+    "other_subject": {
+     "baby_cry": {
+      "clips": 179,
+      "sources": 117,
+      "interval": [
+       0.026,
+       0.089
+      ],
+      "as recorded": 0.056,
+      "20 dB quieter": 0.073,
+      "room noise, 10 dB below": 0.073,
+      "room noise, equal": 0.078,
+      "across the room": 0.134
+     }
+    },
+    "long": {
+     "fan_noise": {
+      "recordings": 6,
+      "hours": 4.5,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       0.82
+      ]
+     },
+     "home_room": {
+      "recordings": 5,
+      "hours": 0.27,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       13.634
+      ]
+     },
+     "lullaby": {
+      "recordings": 6,
+      "hours": 1.11,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       3.318
+      ]
+     },
+     "music": {
+      "recordings": 24,
+      "hours": 2.4,
+      "alarms": 0,
+      "per_hour": 0.0,
+      "interval": [
+       0.0,
+       1.539
+      ]
+     },
+     "outdoors": {
+      "recordings": 11,
+      "hours": 2.4,
+      "alarms": 1,
+      "per_hour": 0.417,
+      "interval": [
+       0.011,
+       2.323
+      ]
+     },
+     "speech": {
+      "recordings": 126,
+      "hours": 10.53,
+      "alarms": 1,
+      "per_hour": 0.095,
+      "interval": [
+       0.002,
+       0.529
+      ]
+     },
+     "television": {
+      "recordings": 12,
+      "hours": 2.82,
+      "alarms": 8,
+      "per_hour": 2.838,
+      "interval": [
+       1.225,
+       5.593
+      ]
+     },
+     "all": {
+      "recordings": 190,
+      "hours": 24.03,
+      "alarms": 10,
+      "per_hour": 0.416,
+      "interval": [
+       0.2,
+       0.765
+      ]
+     }
+    },
+    "events": [
+     {
+      "id": "aporee_61465_70804",
+      "label": "outdoors",
+      "at_s": 468,
+      "score": 0.53
+     },
+     {
+      "id": "inthenursery_1210_librivox-5",
+      "label": "speech",
+      "at_s": 41,
+      "score": 0.6
+     },
+     {
+      "id": "You_Bet_Your_Life_Groucho",
+      "label": "television",
+      "at_s": 1168,
+      "score": 0.35
+     },
+     {
+      "id": "Cavalcade_Of_Stars",
+      "label": "television",
+      "at_s": 11,
+      "score": 0.31
+     },
+     {
+      "id": "Cavalcade_Of_Stars",
+      "label": "television",
+      "at_s": 206,
+      "score": 0.47
+     },
+     {
+      "id": "Andy_Griffith_A_Wife_For_Andy",
+      "label": "television",
+      "at_s": 29,
+      "score": 0.4
+     },
+     {
+      "id": "Andy_Griffith_A_Wife_For_Andy",
+      "label": "television",
+      "at_s": 487,
+      "score": 0.35
+     },
+     {
+      "id": "Andy_Griffith_A_Wife_For_Andy",
+      "label": "television",
+      "at_s": 554,
+      "score": 0.37
+     },
+     {
+      "id": "Andy_Griffith_A_Wife_For_Andy",
+      "label": "television",
+      "at_s": 1280,
+      "score": 0.36
+     },
+     {
+      "id": "Robin_Hood_01_The_Coming_Of_Robin_Hood",
+      "label": "television",
+      "at_s": 467,
+      "score": 0.47
+     }
+    ],
+    "other_thresholds": [
+     {
+      "threshold": 0.02,
+      "caught": 0.968,
+      "alarms_per_hour": 8.074,
+      "everyday": 0.112
+     },
+     {
+      "threshold": 0.03,
+      "caught": 0.963,
+      "alarms_per_hour": 5.868,
+      "everyday": 0.089
+     },
+     {
+      "threshold": 0.04,
+      "caught": 0.949,
+      "alarms_per_hour": 5.202,
+      "everyday": 0.071
+     },
+     {
+      "threshold": 0.05,
+      "caught": 0.935,
+      "alarms_per_hour": 4.245,
+      "everyday": 0.06
+     },
+     {
+      "threshold": 0.06,
+      "caught": 0.929,
+      "alarms_per_hour": 3.621,
+      "everyday": 0.051
+     },
+     {
+      "threshold": 0.07,
+      "caught": 0.925,
+      "alarms_per_hour": 3.08,
+      "everyday": 0.045
+     },
+     {
+      "threshold": 0.08,
+      "caught": 0.915,
+      "alarms_per_hour": 2.58,
+      "everyday": 0.041
+     },
+     {
+      "threshold": 0.09,
+      "caught": 0.907,
+      "alarms_per_hour": 2.289,
+      "everyday": 0.039
+     },
+     {
+      "threshold": 0.1,
+      "caught": 0.905,
+      "alarms_per_hour": 2.123,
+      "everyday": 0.036
+     },
+     {
+      "threshold": 0.15,
+      "caught": 0.863,
+      "alarms_per_hour": 1.498,
+      "everyday": 0.025
+     },
+     {
+      "threshold": 0.2,
+      "caught": 0.819,
+      "alarms_per_hour": 1.124,
+      "everyday": 0.015
+     },
+     {
+      "threshold": 0.25,
+      "caught": 0.779,
+      "alarms_per_hour": 0.666,
+      "everyday": 0.011
+     },
+     {
+      "threshold": 0.3,
+      "caught": 0.759,
+      "alarms_per_hour": 0.416,
+      "everyday": 0.007
+     },
+     {
+      "threshold": 0.35,
+      "caught": 0.719,
+      "alarms_per_hour": 0.291,
+      "everyday": 0.002
+     },
+     {
+      "threshold": 0.4,
+      "caught": 0.652,
+      "alarms_per_hour": 0.208,
+      "everyday": 0.001
+     },
+     {
+      "threshold": 0.45,
+      "caught": 0.575,
+      "alarms_per_hour": 0.166,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.5,
+      "caught": 0.513,
+      "alarms_per_hour": 0.083,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.55,
+      "caught": 0.466,
+      "alarms_per_hour": 0.042,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.6,
+      "caught": 0.375,
+      "alarms_per_hour": 0.042,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.65,
+      "caught": 0.297,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.7,
+      "caught": 0.249,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.75,
+      "caught": 0.165,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.8,
+      "caught": 0.115,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.85,
+      "caught": 0.055,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.9,
+      "caught": 0.015,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     },
+     {
+      "threshold": 0.95,
+      "caught": 0.0,
+      "alarms_per_hour": 0.0,
+      "everyday": 0.0
+     }
+    ]
+   }
+  }
+ }
+}
