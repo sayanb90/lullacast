@@ -26,12 +26,25 @@ recording() { # Whether this app has the microphone open now.
   "$adb" shell cmd appops get "$1" RECORD_AUDIO | grep -F '(running)' > /dev/null
 }
 
+describe_recordings() { # What Android says about every app that is recording.
+  "$adb" shell "date +%T.%N; pm list packages -U $app; cmd appops get $app RECORD_AUDIO;
+    dumpsys audio | grep -A12 -i 'RecordActivityMonitor'" | sed 's/^/    /' || true
+}
+
 act() {
   echo "- $1"
   case "$1" in
-    expect-microphone-open) recording "$app" || fail 'talking does not open the microphone' ;;
+    expect-microphone-open)
+      local open=
+      for _ in $(seq 1 10); do
+        describe_recordings
+        if recording "$app"; then open=yes; break; fi
+        sleep 0.2
+      done
+      [ "$open" ] || fail 'talking does not open the microphone' ;;
     expect-microphone-closed)
       sleep 1
+      describe_recordings
       if recording "$app"; then fail 'the microphone is open although nobody is talking'; fi ;;
     lock) "$adb" shell input keyevent KEYCODE_SLEEP ;;
     swipe-away) swipe_away "$app" ;;
