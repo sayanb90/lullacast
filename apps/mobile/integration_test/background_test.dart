@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:lullacast/link/caregiver_session.dart';
+import 'package:lullacast/link/night_logs.dart';
 import 'package:lullacast/link/station_session.dart';
 import 'package:lullacast_core/lullacast_core.dart';
 import 'package:lullacast_profiles/lullacast_profiles.dart';
@@ -107,6 +110,28 @@ void main() {
       await caregiver.stop();
       await station.stop();
       await outside('check-stopped');
+
+      // Both sessions ran here, so there is a log from each side.
+      final folder = (await NightLogs.latest)!.parent;
+      for (final role in LinkRole.values) {
+        final log = folder.listSync().whereType<File>().firstWhere(
+          (f) => f.uri.pathSegments.last.startsWith(role.name),
+        );
+        final record = NightRecord.parse(log.readAsBytesSync());
+        expect(record.problems, isEmpty, reason: role.name);
+        expect(record.last!.event, NightEvent.stop, reason: role.name);
+        final events = {for (final e in record.entries) e.event};
+        expect(events, contains(NightEvent.video), reason: role.name);
+        expect(
+          events,
+          contains(
+            role == LinkRole.station ? NightEvent.mic : NightEvent.clock,
+          ),
+        );
+        debugPrint(
+          'LULLACAST_OK ${role.name} log: ${record.entries.length} lines',
+        );
+      }
       debugPrint('LULLACAST_DONE');
     });
   }, timeout: const Timeout(Duration(minutes: 12)));

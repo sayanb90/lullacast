@@ -1,6 +1,8 @@
 import 'package:lullacast_profiles/lullacast_profiles.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../link/night_logs.dart';
 import 'join_screen.dart';
 import 'station_screen.dart';
 
@@ -63,6 +65,7 @@ class StartScreen extends StatelessWidget {
                     style: text.bodySmall,
                     textAlign: TextAlign.center,
                   ),
+                  const _ShareNightLog(),
                 ],
               ),
             ),
@@ -76,3 +79,26 @@ class StartScreen extends StatelessWidget {
 const _tall = ButtonStyle(
   minimumSize: WidgetStatePropertyAll(Size.fromHeight(64)),
 );
+
+/// For testers: hands over the log of the latest night. It holds times and
+/// states only.
+class _ShareNightLog extends StatelessWidget {
+  const _ShareNightLog();
+
+  Future<void> _share() async {
+    final log = await NightLogs.latest;
+    if (log == null) return;
+    await SharePlus.instance.share(ShareParams(files: [XFile(log.path)]));
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder(
+    future: NightLogs.latest,
+    builder: (context, latest) => latest.data == null
+        ? const SizedBox.shrink()
+        : TextButton(
+            onPressed: _share,
+            child: const Text('Share the last night log'),
+          ),
+  );
+}

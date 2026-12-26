@@ -52,6 +52,9 @@ sealed class LinkMessage {
           cameraReady: body['camera'] != false,
           battery: body['battery'] is int ? body['battery'] as int : null,
           charging: body['charging'] is bool ? body['charging'] as bool : null,
+          sentAt: body['at'] is int
+              ? DateTime.fromMillisecondsSinceEpoch(body['at'] as int)
+              : null,
         ),
       ('bye', _) => const Goodbye(),
       _ => UnknownMessage(type),
@@ -129,6 +132,7 @@ class StationStatus extends LinkMessage {
     this.cameraReady = true,
     this.battery,
     this.charging,
+    this.sentAt,
   });
 
   /// False when the microphone has gone dead, even though the link is up.
@@ -142,6 +146,9 @@ class StationStatus extends LinkMessage {
   /// Percent, or null if the Station cannot tell.
   final int? battery;
   final bool? charging;
+
+  /// By the Station's clock. Lets the night logs of two phones be compared.
+  final DateTime? sentAt;
 
   /// The Station will stop by itself unless somebody plugs it in.
   bool get batteryRunningOut =>
@@ -157,6 +164,7 @@ class StationStatus extends LinkMessage {
     'camera': cameraReady,
     'battery': battery,
     'charging': charging,
+    'at': sentAt?.millisecondsSinceEpoch,
   };
 }
 

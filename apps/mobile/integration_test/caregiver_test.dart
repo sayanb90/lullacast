@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:lullacast/link/caregiver_guard.dart';
 import 'package:lullacast/link/caregiver_session.dart';
+import 'package:lullacast/link/night_logs.dart';
 import 'package:lullacast_core/lullacast_core.dart';
 import 'package:lullacast_profiles/lullacast_profiles.dart';
 
@@ -101,6 +102,15 @@ void main() {
       guard.dispose();
       await session.stop();
       await outside('expect-nothing-left');
+
+      final log = (await NightLogs.latest)!;
+      final record = NightRecord.parse(log.readAsBytesSync());
+      expect(record.problems, isEmpty);
+      final rang = record.entries.where(
+        (e) => e.event == NightEvent.alarm && e.on!,
+      );
+      expect(rang, hasLength(2), reason: 'both alarms are in the night log');
+      ok('the night log has both alarms');
       debugPrint('LULLACAST_DONE');
     });
   }, timeout: const Timeout(Duration(minutes: 12)));

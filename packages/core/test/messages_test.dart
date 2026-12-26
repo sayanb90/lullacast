@@ -5,7 +5,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('every message survives a round trip', () {
-    const messages = <LinkMessage>[
+    final messages = <LinkMessage>[
       Hello(name: 'Pixel'),
       Rejected(Rejected.full),
       SessionDescription(kind: 'offer', sdp: 'v=0\r\n'),
@@ -21,6 +21,7 @@ void main() {
         cameraReady: false,
         battery: 40,
         charging: true,
+        sentAt: DateTime.fromMillisecondsSinceEpoch(1767225600000),
       ),
       Goodbye(),
     ];
@@ -58,6 +59,7 @@ void main() {
     final status = m as StationStatus;
     expect(status.cameraReady, isTrue);
     expect(status.battery, isNull);
+    expect(status.sentAt, isNull);
     expect(status.batteryRunningOut, isFalse);
   });
 

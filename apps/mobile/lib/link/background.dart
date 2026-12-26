@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:lullacast_core/lullacast_core.dart';
 import 'package:lullacast_profiles/lullacast_profiles.dart';
 
+typedef PhoneState = ({int level, bool charging, HeatState heat});
+
 /// What the phone's own system does for us while the screen is off.
 ///
 /// Android: `MonitorService.kt` and `Notices.kt`. iPhone: `AppDelegate.swift`.
@@ -84,12 +86,27 @@ abstract final class Background {
       _phone ? await _channel.invokeMethod<double>('alarmVolume') : null;
 
   /// Null where the phone cannot tell us.
-  static Future<({int level, bool charging})?> get battery async {
+  static Future<PhoneState?> get phoneState async {
     if (!_android) return null;
     final reading = await _channel.invokeMapMethod<String, Object>('battery');
-    if (reading case {'level': final int level, 'charging': final bool charging}
+    if (reading
+        case {
+          'level': final int level,
+          'charging': final bool charging,
+          'heat': final int heat,
+        }
         when level >= 0 && level <= 100) {
-      return (level: level, charging: charging);
+      return (
+        level: level,
+        charging: charging,
+        // Android counts from 0, no heat, to 6, about to shut down.
+        heat: switch (heat) {
+          0 => HeatState.normal,
+          1 || 2 => HeatState.warm,
+          3 => HeatState.hot,
+          _ => HeatState.critical,
+        },
+      );
     }
     return null;
   }

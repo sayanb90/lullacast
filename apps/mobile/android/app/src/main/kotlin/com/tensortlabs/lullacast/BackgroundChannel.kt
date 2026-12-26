@@ -77,6 +77,11 @@ object BackgroundChannel {
                     mapOf(
                         "level" to battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY),
                         "charging" to battery.isCharging,
+                        "heat" to if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                            app.getSystemService(PowerManager::class.java).currentThermalStatus
+                        } else {
+                            0
+                        },
                     ),
                 )
                 return
