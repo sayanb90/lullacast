@@ -5,6 +5,10 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  # A newer push to a pull request makes its older run pointless. Runs on main all finish.
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest

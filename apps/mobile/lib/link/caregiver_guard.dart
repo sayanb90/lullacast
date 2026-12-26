@@ -117,9 +117,9 @@ class CaregiverGuard with WidgetsBindingObserver, ChangeNotifier {
     if (on == _sounding) return;
     _sounding = on;
     unawaited(
-      (on ? _alarm.resume() : _alarm.stop()).catchError(
-        (Object e) => debugPrint('Alarm sound: $e'),
-      ),
+      (on ? _alarm.resume() : _alarm.stop())
+          .then((_) => _session.logAlarm(ringing: on))
+          .catchError((Object e) => debugPrint('Alarm sound: $e')),
     );
   }
 

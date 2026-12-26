@@ -7,6 +7,7 @@ import 'package:lullacast_core/lullacast_core.dart';
 import 'package:lullacast_profiles/lullacast_profiles.dart';
 
 import 'background.dart';
+import 'night_logs.dart';
 import 'peer.dart';
 
 class _Caregiver {
@@ -32,6 +33,7 @@ class StationSession extends ChangeNotifier {
   final SubjectProfile profile;
   final _caregivers = <_Caregiver>[];
   LanStation? _lan;
+  NightLog? _log;
   MediaStream? _audio;
   MediaStream? _camera;
   bool _front = false;
@@ -75,6 +77,8 @@ class StationSession extends ChangeNotifier {
       profileId: profile.id,
     );
     lan.caregivers.listen(_welcome);
+    _log = await NightLogs.open(LinkRole.station);
+    if (_stopped) return _log?.stop();
     _heartbeat = Timer.periodic(_heartbeatEvery, (_) => _beat());
     _notify();
   }
@@ -191,6 +195,7 @@ class StationSession extends ChangeNotifier {
       await track?.stop();
       await camera.dispose();
     }
+    _log?.video(on: cameraOn);
     _beat();
     _notify();
   }
@@ -214,29 +219,37 @@ class StationSession extends ChangeNotifier {
   }
 
   Future<void> _beat() async {
+    _log?.alive();
     if (_caregivers.isEmpty) return;
-    final battery = await Background.battery;
+    final phone = await Background.phoneState;
+    if (phone case final phone?) {
+      _log?.battery(percent: phone.level, charging: phone.charging);
+      _log?.heat(phone.heat);
+    }
     final microphone = await readMicrophone();
     await Future.wait([
-      for (final c in _caregivers.toList()) _sendStatus(c, battery, microphone),
+      for (final c in _caregivers.toList()) _sendStatus(c, phone, microphone),
     ]);
   }
 
   Future<void> _sendStatus(
     _Caregiver to,
-    ({int level, bool charging})? battery,
+    PhoneState? phone,
     MicReading? microphone,
   ) async {
     final energy = await to.peer.audioStat('media-source', 'totalAudioEnergy');
     if (energy != null) to.mic.energy(energy);
+    final hearing = microphone?.hearing ?? to.mic.hearing;
+    _log?.mic(hearing: hearing);
     to.peer.send(
       StationStatus(
-        micHearing: microphone?.hearing ?? to.mic.hearing,
+        micHearing: hearing,
         videoOn: cameraOn,
         frontCamera: _front,
         cameraReady: _cameraReady,
-        battery: battery?.level,
-        charging: battery?.charging,
+        battery: phone?.level,
+        charging: phone?.charging,
+        sentAt: DateTime.now(),
       ),
     );
   }
@@ -249,6 +262,7 @@ class StationSession extends ChangeNotifier {
     if (_stopped) return;
     _stopped = true;
     _heartbeat?.cancel();
+    _log?.stop();
     for (final c in _caregivers) {
       c.peer.send(const Goodbye());
     }

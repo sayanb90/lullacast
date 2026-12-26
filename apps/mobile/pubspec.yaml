@@ -18,7 +18,9 @@ dependencies:
     path: ../../packages/profiles
   material_ui: ^1.1.0
   mobile_scanner: ^7.5.1
+  path_provider: ^2.1.7
   qr_flutter: ^4.1.0
+  share_plus: ^13.3.1
   wakelock_plus: ^1.8.2
 
 dev_dependencies:

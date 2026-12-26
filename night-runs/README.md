@@ -15,7 +15,7 @@ One night with an Android phone as the Station, one with an iPhone. Use an empty
 3. During the night play at least one recorded clip near the Station, and over the two nights at least one cry and one whine. Leave a
    minute between clips. Show the video twice, talk back once and play a lullaby once.
 4. End with the app's own Stop button, on the Station first. A log without a stop looks like a phone that died.
-5. Put the two logs in a folder here, one folder for each night. Any folder name will do:
+5. On each phone, open Lullacast and tap **Share the last night log**. Put the two logs in a folder here, one folder for each night. Any folder name will do:
 
        night-runs/android/station-20260101210000.jsonl
        night-runs/android/caregiver-20260101210012.jsonl
