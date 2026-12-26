@@ -212,6 +212,16 @@ class StationSession extends ChangeNotifier {
     _notify();
   }
 
+  /// How much of the Caregivers' own sound has arrived here.
+  @visibleForTesting
+  Future<double> get packetsHeard async {
+    var total = 0.0;
+    for (final c in _caregivers.toList()) {
+      total += await c.peer.audioStat('inbound-rtp', 'packetsReceived') ?? 0;
+    }
+    return total;
+  }
+
   @visibleForTesting
   Future<MicReading?> readMicrophone() async {
     final id = _audio?.getAudioTracks().firstOrNull?.id;

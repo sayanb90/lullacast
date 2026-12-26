@@ -17,7 +17,11 @@ Future<void> main() async {
   final server = await HttpServer.bind(InternetAddress.loopbackIPv4, codePort);
   debugPrint('LULLACAST_OTHER_PHONE_READY');
   await for (final request in server) {
-    request.response.write(station.pairing!.encode());
+    request.response.write(
+      request.uri.path == '/heard'
+          ? await station.packetsHeard
+          : station.pairing!.encode(),
+    );
     await request.response.close();
   }
 }

@@ -38,9 +38,9 @@ void main() {
 
   void ok(String what) => debugPrint('LULLACAST_OK $what');
 
-  Future<String> otherPhonesCode() async {
+  Future<String> askOtherPhone(String path) async {
     final client = HttpClient();
-    final request = await client.get('127.0.0.1', codePort, '/');
+    final request = await client.get('127.0.0.1', codePort, path);
     return utf8.decodeStream(await request.close());
   }
 
@@ -49,13 +49,30 @@ void main() {
   ) async {
     await tester.runAsync(() async {
       final session = CaregiverSession(
-        Pairing.parse(await otherPhonesCode()),
+        Pairing.parse(await askOtherPhone('/')),
         name: 'Test',
       );
       final guard = CaregiverGuard(session, babyProfile);
       await guard.start();
       expect(guard.background, isTrue, reason: 'the service started');
       await until(() => session.health == LinkHealth.live, 'live');
+
+      Future<double> heardThere() async =>
+          double.parse(await askOtherPhone('/heard'));
+      await outside('expect-microphone-closed', seconds: 5);
+      expect(await heardThere(), 0, reason: 'nobody has talked yet');
+      await session.talk(true);
+      expect(session.onAir, isTrue);
+      // Two apps cannot share this one microphone for long: Android silences
+      // the Station, which would rightly alarm after some seconds.
+      await outside('expect-microphone-open', seconds: 3);
+      await session.talk(false);
+      final heard = await heardThere();
+      expect(heard, greaterThan(0), reason: 'the Station heard the talking');
+      await outside('expect-microphone-closed', seconds: 5);
+      expect(await heardThere(), heard, reason: 'nothing after letting go');
+      await until(() => session.health == LinkHealth.live, 'still live');
+      ok('uses its microphone only while talking');
 
       Future<void> stillPlays(String when) async {
         final before = await session.playedSeconds;

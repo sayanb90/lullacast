@@ -58,6 +58,7 @@ class Peer {
   late final StreamSubscription<LinkMessage> _incoming;
   late final Timer _setupTimer;
   RTCDataChannel? _data;
+  Completer<void>? _answered;
   bool _connected = false;
   bool _haveRemote = false;
   final _early = <RTCIceCandidate>[];
@@ -69,6 +70,9 @@ class Peer {
   void Function()? onReady;
   void Function(LinkMessage message)? onMessage;
 
+  /// Whether the other phone's app knows [renegotiate].
+  bool canChange = false;
+
   Future<void> get closed => _closed.future;
   bool get isClosed => _closed.isCompleted;
 
@@ -77,8 +81,33 @@ class Peer {
     _useData(await pc.createDataChannel('link', RTCDataChannelInit()));
     final offer = await pc.createOffer();
     await pc.setLocalDescription(offer);
-    _channel.send(SessionDescription(kind: 'offer', sdp: offer.sdp!));
+    _channel.send(
+      SessionDescription(kind: 'offer', sdp: offer.sdp!, canChange: true),
+    );
   }
+
+  /// Agrees what changed on this side with the other phone, over the finished
+  /// connection. Only the Caregiver does this, so two proposals never cross.
+  ///
+  /// Without an answer the connection is closed, because the two phones may
+  /// no longer agree on what it carries.
+  Future<void> renegotiate() async {
+    final answered = _answered = Completer<void>();
+    _work = _work
+        .then((_) async {
+          if (isClosed) return;
+          final offer = await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          _sendSigned(SessionDescription(kind: 'offer', sdp: offer.sdp!));
+        })
+        .catchError(_setupFailed);
+    await Future.any([answered.future, closed])
+        .timeout(const Duration(seconds: 5), onTimeout: () => close());
+    if (isClosed) throw StateError('The connection closed.');
+  }
+
+  void _sendSigned(LinkMessage message) =>
+      send(Signed(_channel.afterSetup.seal(message.encode())));
 
   void acceptData() => pc.onDataChannel = _useData;
 
@@ -98,7 +127,13 @@ class Peer {
     data.onMessage = (m) {
       if (m.isBinary) return;
       try {
-        onMessage?.call(LinkMessage.decode(m.text));
+        final message = LinkMessage.decode(m.text);
+        if (message is Signed) {
+          final body = _channel.afterSetup.open(message.frame);
+          _onSetupMessage(LinkMessage.decode(body));
+        } else {
+          onMessage?.call(message);
+        }
       } on FormatException catch (e) {
         debugPrint('Ignored a message: ${e.message}');
       }
@@ -116,16 +151,20 @@ class Peer {
 
   /// Setup steps are asynchronous but must run one at a time, in order.
   void _onSetupMessage(LinkMessage message) {
-    _work = _work.then((_) => _apply(message)).catchError((Object e) {
-      debugPrint('Connection setup failed: $e');
-      close();
-    });
+    _work = _work.then((_) => _apply(message)).catchError(_setupFailed);
+  }
+
+  void _setupFailed(Object e) {
+    debugPrint('Connection setup failed: $e');
+    close();
   }
 
   Future<void> _apply(LinkMessage message) async {
     if (isClosed) return;
     switch (message) {
       case SessionDescription(:final kind, :final sdp):
+        final change = _haveRemote;
+        if (!change) canChange = message.canChange;
         await pc.setRemoteDescription(RTCSessionDescription(sdp, kind));
         _haveRemote = true;
         for (final c in _early) {
@@ -133,10 +172,14 @@ class Peer {
         }
         _early.clear();
         if (kind == 'offer') {
-          await beforeAnswer?.call();
+          if (!change) await beforeAnswer?.call();
           final answer = await pc.createAnswer();
           await pc.setLocalDescription(answer);
-          _channel.send(SessionDescription(kind: 'answer', sdp: answer.sdp!));
+          final reply = SessionDescription(kind: 'answer', sdp: answer.sdp!);
+          change ? _sendSigned(reply) : _channel.send(reply);
+        } else {
+          _answered?.complete();
+          _answered = null;
         }
       case IceCandidate(:final candidate, :final mid, :final line):
         final c = RTCIceCandidate(candidate, mid, line);

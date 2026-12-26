@@ -23,8 +23,16 @@ sealed class LinkMessage {
     return switch ((type, json['b'] as Map)) {
       ('hello', {'name': final String name}) => Hello(name: name),
       ('rejected', {'reason': final String reason}) => Rejected(reason),
-      ('sdp', {'kind': final String kind, 'sdp': final String sdp}) =>
-        SessionDescription(kind: kind, sdp: sdp),
+      (
+        'sdp',
+        {'kind': final String kind, 'sdp': final String sdp} && final body,
+      ) =>
+        SessionDescription(
+          kind: kind,
+          sdp: sdp,
+          canChange: body['change'] == true,
+        ),
+      ('signed', {'frame': final String frame}) => Signed(frame),
       (
         'ice',
         {
@@ -83,13 +91,35 @@ class Rejected extends LinkMessage {
 }
 
 class SessionDescription extends LinkMessage {
-  const SessionDescription({required this.kind, required this.sdp});
+  const SessionDescription({
+    required this.kind,
+    required this.sdp,
+    this.canChange = false,
+  });
   final String kind;
   final String sdp;
+
+  /// The sender can also agree a change once connected, in a [Signed] message.
+  final bool canChange;
   @override
   String get type => 'sdp';
   @override
-  Map<String, Object?> toBody() => {'kind': kind, 'sdp': sdp};
+  Map<String, Object?> toBody() => {
+    'kind': kind,
+    'sdp': sdp,
+    if (canChange) 'change': true,
+  };
+}
+
+/// A connection-setup message sent over the finished connection, still signed
+/// with the pairing secret.
+class Signed extends LinkMessage {
+  const Signed(this.frame);
+  final String frame;
+  @override
+  String get type => 'signed';
+  @override
+  Map<String, Object?> toBody() => {'frame': frame};
 }
 
 class IceCandidate extends LinkMessage {

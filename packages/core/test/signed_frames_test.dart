@@ -37,6 +37,12 @@ void main() {
     );
     refused(side(LinkRole.caregiver), 'junk', 'not a frame');
 
+    refused(
+      side(LinkRole.caregiver).apart('after setup'),
+      first,
+      'from the other path',
+    );
+
     final caregiver = side(LinkRole.caregiver)..open(first);
     refused(caregiver, first, 'replayed');
   });
