@@ -3,6 +3,8 @@
 Lullabies and calming sounds for the Station, and the catalogue that names them. Our own code makes every one from nothing: no
 recordings, samples, soundfonts, other people's arrangements or music-generating services.
 
+These four are placeholders: the final sounds are to be chosen before launch.
+
     dart run tool/generate.dart   # makes assets/ again; needs ffmpeg, only to compress
     dart test                     # measures the files that ship; needs nothing else
 
