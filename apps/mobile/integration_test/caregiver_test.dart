@@ -30,7 +30,7 @@ void main() {
     }
   }
 
-  Future<void> outside(String action, {int seconds = 12}) async {
+  Future<void> outside(String action, {int seconds = 20}) async {
     debugPrint('LULLACAST_DO $action');
     await Future<void>.delayed(Duration(seconds: seconds));
   }
@@ -79,7 +79,7 @@ void main() {
       await outside('expect-alarm');
       ok('alarms when the microphone dies, while locked');
 
-      await outside('press-silence', seconds: 4);
+      await outside('press-silence', seconds: 6);
       expect(guard.ringing, isFalse, reason: 'silenced');
       expect(guard.reason, isNotNull, reason: 'still wrong');
       await outside('expect-quiet');
