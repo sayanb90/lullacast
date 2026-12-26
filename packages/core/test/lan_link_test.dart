@@ -47,6 +47,15 @@ void main() {
     expect(await channel.messages.first, isA<SessionDescription>());
   });
 
+  test('both can still sign for each other after setup', () async {
+    final channel = await connectOverLan(pairing, name: 'Pixel');
+    final caregiver = await nextCaregiver();
+    final here = channel.afterSetup, there = caregiver.channel.afterSetup;
+    await channel.close();
+    expect(there.open(here.seal('offer')), 'offer');
+    expect(here.open(there.seal('answer')), 'answer');
+  });
+
   test('the Station sees messages sent after the hello', () async {
     final channel = await connectOverLan(pairing, name: 'Pixel');
     channel.send(const SessionDescription(kind: 'answer', sdp: 'y'));

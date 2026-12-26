@@ -9,6 +9,8 @@ void main() {
       Hello(name: 'Pixel'),
       Rejected(Rejected.full),
       SessionDescription(kind: 'offer', sdp: 'v=0\r\n'),
+      SessionDescription(kind: 'offer', sdp: 'v=0\r\n', canChange: true),
+      Signed('{"n":0}'),
       IceCandidate(candidate: 'candidate:1', mid: '0', line: 0),
       IceCandidate(candidate: 'candidate:2'),
       VideoRequest(on: true),

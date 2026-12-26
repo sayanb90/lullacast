@@ -192,14 +192,18 @@ class _MonitorScreenState extends State<MonitorScreen> {
                 height: 72,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: _session.talking ? colors.tertiary : colors.primary,
+                  color: _session.onAir ? colors.tertiary : colors.primary,
                   borderRadius: BorderRadius.circular(36),
                 ),
                 child: ExcludeSemantics(
                   child: Text(
-                    _session.talking ? 'Talking' : 'Hold to talk',
+                    _session.onAir
+                        ? 'Talking'
+                        : _session.talking
+                        ? 'Wait\u2026'
+                        : 'Hold to talk',
                     style: TextStyle(
-                      color: _session.talking
+                      color: _session.onAir
                           ? colors.onTertiary
                           : colors.onPrimary,
                       fontSize: 18,

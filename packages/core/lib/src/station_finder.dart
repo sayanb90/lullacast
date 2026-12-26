@@ -5,6 +5,7 @@ import 'finder_packets.dart';
 import 'lan_link.dart';
 import 'messages.dart';
 import 'pairing.dart';
+import 'signed_frames.dart';
 import 'sweep_plan.dart';
 
 /// Runs on the Caregiver. Connects like [connectOverLan], and when the Station
@@ -261,6 +262,9 @@ class _HeldChannel implements LinkChannel {
 
   @override
   void send(LinkMessage message) => _channel.send(message);
+
+  @override
+  SignedFrames get afterSetup => _channel.afterSetup;
 
   @override
   Future<void> close() => _channel.close();

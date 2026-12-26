@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The Caregiver's phone, locked, keeps playing sound, and rings and says why when the Station's
-# microphone or connection dies. The Station is a second copy of the app on the same device. Needs an
+# microphone or connection dies. Its own microphone is open only while somebody talks. The Station is a second copy of the app on the same device. Needs an
 # emulator.
 #
 # The microphone must hear something. On an emulator, start it with -grpc 8554 and run
@@ -22,9 +22,24 @@ stopped_notice_waiting() {
   "$adb" shell dumpsys alarm | grep -E "^ *tag=.*$app/.*StoppedReceiver" > /dev/null
 }
 
+recording() { # Whether this app has the microphone open now.
+  # Not from appops: with two apps on one device, Android opens the microphone for both but gives the
+  # sound to the first, and appops then lists only that one.
+  "$adb" shell dumpsys audio | awk -v app="pack:$1 " '
+    /RecordActivityMonitor/ { on = 1 }
+    /Events log/ { on = 0 }
+    on && /riid/ { active = /active\? true/ }
+    on && active && index($0, app) { print; found = 1 }
+    END { exit !found }'
+}
+
 act() {
   echo "- $1"
   case "$1" in
+    expect-microphone-open) recording "$app" || fail 'talking does not open the microphone' ;;
+    expect-microphone-closed)
+      sleep 1
+      if recording "$app"; then fail 'the microphone is open although nobody is talking'; fi ;;
     lock) "$adb" shell input keyevent KEYCODE_SLEEP ;;
     swipe-away) swipe_away "$app" ;;
     expect-status)

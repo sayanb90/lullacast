@@ -14,6 +14,10 @@ abstract interface class LinkChannel {
   /// anything that fails its signature check.
   Stream<LinkMessage> get messages;
   void send(LinkMessage message);
+
+  /// Signs what is still to be agreed after setup, when this channel may be
+  /// gone. Has its own counters, so the two cannot be mixed up.
+  SignedFrames get afterSetup;
   Future<void> close();
 }
 
@@ -62,6 +66,9 @@ class _SocketChannel implements LinkChannel {
   final SignedFrames _frames;
   final _messages = StreamController<LinkMessage>();
   late final StreamSubscription<Object?> _subscription;
+
+  @override
+  late final SignedFrames afterSetup = _frames.apart('after setup');
 
   @override
   Stream<LinkMessage> get messages => _messages.stream;

@@ -25,7 +25,11 @@ class CaregiverSession extends ChangeNotifier {
   NightLog? _log;
   late final Timer _ticker;
   Peer? _peer;
-  RTCRtpSender? _voice;
+
+  /// The slot this phone's voice travels in. It only listens until the button
+  /// is held, because an open slot also opens this phone's microphone.
+  RTCRtpTransceiver? _voice;
+  Future<void> _voiceWork = Future.value();
   MediaStream? _microphone;
   bool _stopped = false;
 
@@ -33,7 +37,12 @@ class CaregiverSession extends ChangeNotifier {
   StationStatus? status;
   MediaStream? remote;
   bool wantsVideo = false;
+
+  /// The button is held.
   bool talking = false;
+
+  /// The Station can hear this phone.
+  bool onAir = false;
 
   /// The Station already has its maximum number of Caregivers.
   bool full = false;
@@ -66,18 +75,20 @@ class CaregiverSession extends ChangeNotifier {
       _notify();
     };
     peer.beforeAnswer = () async {
-      // Reserve a slot for talking, but leave this phone's microphone alone
-      // until the button is held.
       for (final t in await peer.pc.getTransceivers()) {
         if (t.receiver.track?.kind == 'audio') {
-          await t.setDirection(TransceiverDirection.SendRecv);
-          _voice = t.sender;
+          _voice = t;
+          // An older Station cannot open the slot later.
+          if (!peer.canChange) {
+            await t.setDirection(TransceiverDirection.SendRecv);
+          }
         }
       }
     };
     peer.onReady = () {
       full = false;
       if (wantsVideo) _askForVideo();
+      if (talking) talk(true).ignore();
       if (!kIsWeb && defaultTargetPlatform != TargetPlatform.linux) {
         unawaited(Helper.setSpeakerphoneOn(true));
       }
@@ -87,6 +98,8 @@ class CaregiverSession extends ChangeNotifier {
     _peer = null;
     _voice = null;
     remote = null;
+    _setOnAir(false);
+    await _closeMicrophone();
   }
 
   void _onMessage(LinkMessage message) {
@@ -157,25 +170,84 @@ class CaregiverSession extends ChangeNotifier {
   void switchCamera() => _peer?.send(const SwitchCamera());
 
   /// Throws if this phone's microphone is refused.
-  Future<void> talk(bool on) async {
+  Future<void> talk(bool on) {
     talking = on;
     _notify();
-    try {
-      if (on) {
+    // One at a time, because the button can be pressed faster than this works.
+    final work = _voiceWork.then((_) => _applyVoice());
+    _voiceWork = work.catchError((Object _) {});
+    return work;
+  }
+
+  Future<void> _applyVoice() async {
+    final peer = _peer;
+    final voice = _voice;
+    if (_stopped || peer == null || voice == null || talking == onAir) return;
+    if (talking) {
+      try {
         _microphone ??= await navigator.mediaDevices.getUserMedia({
           'audio': true,
           'video': false,
         });
+      } catch (_) {
+        talking = false;
+        _notify();
+        rethrow;
       }
-    } catch (_) {
-      talking = false;
-      _notify();
-      rethrow;
     }
-    // The button may have been released while permission was being asked.
-    final track = talking ? _microphone?.getAudioTracks().first : null;
-    await _voice?.replaceTrack(track);
-    _log?.talk(on: track != null && _voice != null);
+    try {
+      // The button may be released at any point, also while permission is
+      // being asked.
+      if (talking) await _openSlot(peer, voice, TransceiverDirection.SendRecv);
+      if (talking) await _speak(peer, voice.sender);
+      if (!talking) {
+        await voice.sender.replaceTrack(null);
+        _setOnAir(false);
+        await _openSlot(peer, voice, TransceiverDirection.RecvOnly);
+      }
+    } catch (e) {
+      debugPrint('Could not change who is heard: $e');
+    }
+    if (!onAir) await _closeMicrophone();
+  }
+
+  /// Says that the Station can hear only once sound is really leaving. A phone
+  /// can take a while to start its microphone, and the first word would be lost.
+  Future<void> _speak(Peer peer, RTCRtpSender sender) async {
+    Future<double> sent() async =>
+        await peer.audioStat('outbound-rtp', 'packetsSent') ?? 0;
+    final before = await sent();
+    await sender.replaceTrack(_microphone?.getAudioTracks().first);
+    while (talking && !peer.isClosed) {
+      if (await sent() > before) return _setOnAir(true);
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+    }
+  }
+
+  void _setOnAir(bool value) {
+    if (onAir == value) return;
+    onAir = value;
+    _log?.talk(on: value);
+    _notify();
+  }
+
+  Future<void> _openSlot(
+    Peer peer,
+    RTCRtpTransceiver voice,
+    TransceiverDirection direction,
+  ) async {
+    if (!peer.canChange) return;
+    await voice.setDirection(direction);
+    await peer.renegotiate();
+  }
+
+  Future<void> _closeMicrophone() async {
+    final microphone = _microphone;
+    _microphone = null;
+    for (final track in microphone?.getTracks() ?? <MediaStreamTrack>[]) {
+      await track.stop();
+    }
+    await microphone?.dispose();
   }
 
   void _notify() {
@@ -191,10 +263,7 @@ class CaregiverSession extends ChangeNotifier {
     _ticker.cancel();
     _log?.stop();
     await _peer?.close();
-    for (final track in _microphone?.getTracks() ?? <MediaStreamTrack>[]) {
-      await track.stop();
-    }
-    await _microphone?.dispose();
+    await _closeMicrophone();
   }
 
   @override

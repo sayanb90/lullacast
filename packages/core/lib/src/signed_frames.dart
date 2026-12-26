@@ -19,6 +19,13 @@ class SignedFrames {
     required this.role,
   }) : _hmac = Hmac(sha256, secret);
 
+  SignedFrames._(this._hmac, this.session, this.role);
+
+  /// For another path between the same two phones. A frame from one path is
+  /// refused on the other.
+  SignedFrames apart(String path) =>
+      SignedFrames._(_hmac, '$session|$path', role);
+
   final Hmac _hmac;
   final String session;
   final LinkRole role;
